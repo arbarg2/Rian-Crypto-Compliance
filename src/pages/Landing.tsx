@@ -85,7 +85,8 @@ const Landing = () => {
               OFAC list synced daily · Bitcoin · Ethereum · Solana
             </p>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06] mb-5">
-              Screen any crypto wallet<br />
+              Screen any<br />
+              crypto wallet<br />
               <span className="text-aurora">in seconds.</span>
             </h1>
             <p className="text-base md:text-lg text-foreground/65 max-w-xl mb-7 leading-relaxed">
@@ -99,7 +100,19 @@ const Landing = () => {
               <Link to="/methodology" className="text-foreground/55 underline underline-offset-4 hover:text-primary">How we score it</Link>
             </div>
           </div>
-          <div className="mx-auto w-full max-w-md lg:max-w-none">
+          <div className="relative mx-auto w-full max-w-md lg:max-w-none">
+            <svg viewBox="0 0 400 400" className="hero-orbit pointer-events-none absolute left-1/2 top-1/2 -z-10 w-[135%] max-w-none -translate-x-1/2 -translate-y-1/2" aria-hidden="true">
+              <g className="hero-orbit-a">
+                <circle cx="200" cy="200" r="170" fill="none" stroke="hsl(var(--primary) / 0.28)" strokeDasharray="2 7" />
+                <circle cx="200" cy="30" r="5" fill="hsl(var(--primary))" />
+                <circle cx="347" cy="285" r="3.5" fill="hsl(var(--neon-violet))" />
+              </g>
+              <g className="hero-orbit-b">
+                <circle cx="200" cy="200" r="195" fill="none" stroke="hsl(var(--neon-violet) / 0.22)" />
+                <circle cx="5" cy="200" r="4" fill="hsl(var(--neon-violet))" />
+                <circle cx="338" cy="62" r="3" fill="hsl(var(--primary))" />
+              </g>
+            </svg>
             <SampleReportCard />
           </div>
         </div>

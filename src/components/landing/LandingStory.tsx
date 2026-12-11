@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check } from 'lucide-react';
@@ -111,22 +111,100 @@ function Chapter({ id, num, name, line1, line2, children, visual, flip }: Chapte
 }
 
 const BigFigure = ({ children }: { children: ReactNode }) => (
-  <p className="text-aurora pb-2 text-6xl font-extrabold leading-[1.05] tracking-tight lg:text-7xl">{children}</p>
+  <p className="story-display text-aurora pb-2 text-6xl font-extrabold leading-[1.05] tracking-tight lg:text-7xl">{children}</p>
 );
 
 const Lead = ({ children }: { children: ReactNode }) => (
   <p className="mt-3 max-w-md text-base leading-relaxed text-foreground/65">{children}</p>
 );
 
-const Panel = ({ left, right, children }: { left: string; right: string; children: ReactNode }) => (
-  <div className="landing-glass rounded-2xl border border-border/70 p-5 sm:p-6">
-    <div className="mb-4 flex items-center justify-between gap-3 text-[10px] font-medium uppercase tracking-[0.18em]">
-      <span className="text-primary">{left}</span>
-      <span className="text-muted-foreground">{right}</span>
+/** Glass panel that leans gently toward the mouse pointer. */
+function Panel({ left, right, children }: { left: string; right: string; children: ReactNode }) {
+  const tilt = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse' || reducedMotion()) return;
+    const box = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - box.left) / box.width - 0.5;
+    const y = (e.clientY - box.top) / box.height - 0.5;
+    e.currentTarget.style.setProperty('--ry', `${(x * 7).toFixed(2)}deg`);
+    e.currentTarget.style.setProperty('--rx', `${(-y * 7).toFixed(2)}deg`);
+    e.currentTarget.style.setProperty('--mx', `${((x + 0.5) * 100).toFixed(1)}%`);
+    e.currentTarget.style.setProperty('--my', `${((y + 0.5) * 100).toFixed(1)}%`);
+  };
+  const reset = (e: PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.style.setProperty('--ry', '0deg');
+    e.currentTarget.style.setProperty('--rx', '0deg');
+  };
+  return (
+    <div className="story-panel relative rounded-2xl p-5 sm:p-6" onPointerMove={tilt} onPointerLeave={reset}>
+      <div className="mb-4 flex items-center justify-between gap-3 text-[10px] font-medium uppercase tracking-[0.18em]">
+        <span className="inline-flex items-center gap-2 text-primary">
+          <span className="landing-beacon h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+          {left}
+        </span>
+        <span className="text-muted-foreground">{right}</span>
+      </div>
+      {children}
     </div>
-    {children}
-  </div>
-);
+  );
+}
+
+/** Types a sentence out once it scrolls into view; screen readers get the full text at once. */
+function Typewriter({ parts }: { parts: { text: string; cite?: boolean }[] }) {
+  const { ref, inView } = useInView<HTMLParagraphElement>();
+  const total = parts.reduce((n, p) => n + p.text.length, 0);
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    if (!inView) return;
+    if (reducedMotion()) {
+      setCount(total);
+      return;
+    }
+    const timer = setInterval(() => setCount((c) => (c >= total ? (clearInterval(timer), c) : c + 2)), 28);
+    return () => clearInterval(timer);
+  }, [inView, total]);
+  let used = 0;
+  return (
+    <p ref={ref} aria-label={parts.map((p) => p.text).join('')} className="min-h-[7.5rem] sm:min-h-[5.5rem]">
+      <span aria-hidden="true">
+        {parts.map((p, i) => {
+          const visible = p.text.slice(0, Math.max(0, count - used));
+          used += p.text.length;
+          if (!visible) return null;
+          return p.cite ? (
+            <span key={i} className="rounded bg-primary/15 px-1 font-mono text-xs text-primary">{visible}</span>
+          ) : (
+            <span key={i}>{visible}</span>
+          );
+        })}
+        {count < total && <span className="story-caret" />}
+      </span>
+    </p>
+  );
+}
+
+/** Highlights each possible verdict in turn while the panel is on screen. */
+function VerdictCycle() {
+  const { ref, inView } = useInView<HTMLUListElement>();
+  const [active, setActive] = useState(0);
+  useEffect(() => {
+    if (!inView || reducedMotion()) return;
+    const timer = setInterval(() => setActive((a) => (a + 1) % verdicts.length), 1900);
+    return () => clearInterval(timer);
+  }, [inView]);
+  return (
+    <ul ref={ref} className="space-y-2">
+      {verdicts.map((v, i) => (
+        <li
+          key={v.key}
+          className={`flex flex-col gap-0.5 rounded-lg border px-4 py-3 transition-all duration-500 sm:flex-row sm:items-center sm:justify-between ${v.tone} ${i === active ? 'story-verdict-on' : 'opacity-55'}`}
+        >
+          <span className="text-sm font-bold tracking-wide">{v.label}</span>
+          <span className="text-xs text-foreground/65">{v.sub}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 const Strip = ({ items }: { items: { label: string; value: ReactNode; tick: string }[] }) => (
   <dl className="mt-4 grid grid-cols-3 divide-x divide-border/60 border-t border-border/60">
@@ -168,8 +246,18 @@ function ListDots({ sanctions, malicious }: { sanctions: number; malicious: numb
 function TraceGraphic() {
   const hop1 = [26, 70, 114];
   const hop2 = [48, 92];
+  const routes = [
+    ...hop1.map((y) => ({ d: `M52 70 C 110 70, 110 ${y}, 168 ${y}`, c: '--primary' })),
+    ...hop1.map((y, i) => ({ d: `M180 ${y} C 240 ${y}, 240 ${hop2[Math.min(i, 1)]}, 304 ${hop2[Math.min(i, 1)]}`, c: '--primary' })),
+    ...hop2.map((y) => ({ d: `M316 ${y} C 380 ${y}, 380 70, 444 70`, c: '--risk-critical' })),
+  ];
   return (
     <svg viewBox="0 0 520 150" className="w-full" aria-hidden="true">
+      {!reducedMotion() && routes.map(({ d, c }, i) => (
+        <circle key={`p${i}`} r="3" fill={`hsl(var(${c}))`} opacity="0.9">
+          <animateMotion dur="2.4s" begin={`${(i % 4) * 0.6}s`} repeatCount="indefinite" path={d} />
+        </circle>
+      ))}
       {hop1.map((y) => <path key={`a${y}`} d={`M52 70 C 110 70, 110 ${y}, 168 ${y}`} className="landing-flow" stroke="hsl(var(--primary))" />)}
       {hop1.map((y, i) => (
         <path key={`b${y}`} d={`M180 ${y} C 240 ${y}, 240 ${hop2[Math.min(i, 1)]}, 304 ${hop2[Math.min(i, 1)]}`} className="landing-flow" stroke="hsl(var(--primary))" />
@@ -250,14 +338,7 @@ export default function LandingStory() {
         flip
         visual={
           <Panel left="Possible verdicts" right={checks.length ? 'Recent public checks below' : 'Safe Check'}>
-            <ul className="space-y-2">
-              {verdicts.map((v) => (
-                <li key={v.key} className={`flex flex-col gap-0.5 rounded-lg border px-4 py-3 sm:flex-row sm:items-center sm:justify-between ${v.tone}`}>
-                  <span className="text-sm font-bold tracking-wide">{v.label}</span>
-                  <span className="text-xs text-foreground/65">{v.sub}</span>
-                </li>
-              ))}
-            </ul>
+            <VerdictCycle />
             {checks.length > 0 && (
               <ul className="mt-4 divide-y divide-border/50 border-t border-border/60" aria-label="Recent public wallet checks">
                 {checks.slice(0, 4).map((c, i) => (
@@ -320,14 +401,15 @@ export default function LandingStory() {
         visual={
           <Panel left="Case narrative" right="Example wording">
             <div className="space-y-3 rounded-lg border border-border/60 bg-background/50 p-4 text-sm leading-relaxed text-foreground/80">
-              <p>
-                The subject wallet is a direct match on the OFAC SDN list{' '}
-                <span className="rounded bg-primary/15 px-1 font-mono text-xs text-primary">[E1]</span>.
-              </p>
-              <p>
-                Funds then reached a flagged address within two hops{' '}
-                <span className="rounded bg-primary/15 px-1 font-mono text-xs text-primary">[N2]</span>.
-              </p>
+              <Typewriter
+                parts={[
+                  { text: 'The subject wallet is a direct match on the OFAC SDN list ' },
+                  { text: '[E1]', cite: true },
+                  { text: '. Funds then reached a flagged address within two hops ' },
+                  { text: '[N2]', cite: true },
+                  { text: '.' },
+                ]}
+              />
             </div>
             <dl className="mt-4 grid gap-2 text-xs sm:grid-cols-2">
               <div className="rounded-lg border border-border/60 px-3 py-2"><dt className="font-mono text-primary">[E1]</dt><dd className="text-muted-foreground">A finding from the wallet's screening</dd></div>
