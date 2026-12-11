@@ -31,3 +31,8 @@
 - [x] Labelled example report preview beside the hero.
 - [x] Feature grid with real list figures replacing the generic card rows.
 - [x] Verify desktop, the 730px view, mobile, both themes and existing actions.
+
+# Landing story layout (Blockdaemon-style)
+
+- [x] Numbered scrolling chapters with one big real figure and a visual each, in the soft blue-lavender look, no intro screen.
+- [x] Verify desktop, the 730px view, mobile, dark, and existing actions.

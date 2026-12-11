@@ -1,6 +1,6 @@
 import Seo from '@/components/Seo';
-import React, { useEffect, useState } from 'react';
-import { Shield, Twitter, Linkedin } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowRight, ChevronDown, Shield, Twitter, Linkedin } from 'lucide-react';
 import { useDemoWalletAnalysis } from '@/hooks/useDemoWalletAnalysis';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
@@ -9,49 +9,14 @@ import EarlyAccessModal from '@/components/auth/EarlyAccessModal';
 import { QuickStartDemo } from '@/components/QuickStartDemo';
 import HeroScanner from '@/components/landing/HeroScanner';
 import SampleReportCard from '@/components/landing/SampleReportCard';
-import FeatureBento from '@/components/landing/FeatureBento';
+import LandingStory, { StoryNav, scrollToSection, storySections } from '@/components/landing/LandingStory';
 import './landing.css';
 import { useNavigate, Link } from 'react-router-dom';
-import { fetchRecentPublicChecks } from '@/services/referenceLookup';
-
-interface TickerItem {
-  addr: string;
-  verdict: string;
-  label: string;
-}
-
-const shorten = (a: string) => `${a.slice(0, 6)}…${a.slice(-4)}`;
-
-const verdictLabel: Record<string, string> = {
-  safe: 'No matches found',
-  caution: 'Signals worth reviewing',
-  danger: 'Flagged address',
-};
 
 const Landing = () => {
   const [showEarlyAccess, setShowEarlyAccess] = useState(false);
   const navigate = useNavigate();
   const { analyzeDemoWallet } = useDemoWalletAnalysis();
-  const [tickerItems, setTickerItems] = useState<TickerItem[]>([]);
-
-  // Real recent public checks — no invented verdicts on the ticker.
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      const data = await fetchRecentPublicChecks();
-      if (cancelled || !data?.length) return;
-      setTickerItems(
-        data.map((c: any) => ({
-          addr: shorten(String(c.address)),
-          verdict: String(c.verdict ?? 'safe'),
-          label: `${verdictLabel[String(c.verdict)] ?? 'Checked'} · ${c.risk_score ?? 0}/100`,
-        })),
-      );
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   const handleTryDemo = async (address: string) => {
     try {
@@ -69,13 +34,6 @@ const Landing = () => {
     }
   };
 
-  const verdictStyles: Record<string, string> = {
-    safe: 'bg-risk-low/15 text-risk-low border-risk-low/40',
-    caution: 'bg-risk-medium/15 text-risk-medium border-risk-medium/40',
-    danger: 'bg-risk-critical/15 text-risk-critical border-risk-critical/40',
-  };
-
-
   return (
     <div className="rian-landing min-h-screen bg-background text-foreground">
       <Seo title="Rìan — Blockchain Intelligence & Compliance" description="Screen any crypto wallet in seconds: risk scoring, OFAC sanctions screening and transaction tracing for compliance teams and everyday users." path="/" />
@@ -90,6 +48,13 @@ const Landing = () => {
               </div>
               <div className="text-2xl font-semibold">Rìan</div>
             </div>
+            <nav aria-label="On this page" className="hidden lg:flex items-center gap-6 text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
+              {storySections.slice(1, 6).map(({ id, label }) => (
+                <button key={id} type="button" onClick={() => scrollToSection(id)} className="uppercase tracking-[0.18em] hover:text-primary transition-colors">
+                  {label.replace('The ', '')}
+                </button>
+              ))}
+            </nav>
             <div className="flex items-center gap-2">
               <Button
                 variant="ghost"
@@ -110,10 +75,10 @@ const Landing = () => {
       </header>
 
       {/* Hero: search first. The report beside it is a labelled example, not a wallet finding. */}
-      <section className="landing-hero bg-mesh relative px-4 pt-10 pb-12 md:pt-16 md:pb-16 overflow-hidden border-b border-border/60">
+      <section id="top" className="landing-hero bg-mesh relative flex flex-col justify-center px-4 pt-10 pb-12 md:pt-16 md:pb-16 lg:min-h-[calc(100vh-73px)] overflow-hidden border-b border-border/60">
         <div className="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-neon-cyan/20 blur-3xl animate-float" aria-hidden="true" />
         <div className="pointer-events-none absolute top-40 right-1/4 w-[28rem] h-[28rem] rounded-full bg-neon-violet/20 blur-3xl animate-float" style={{ animationDelay: '1.5s' }} aria-hidden="true" />
-        <div className="relative max-w-6xl mx-auto grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
+        <div className="relative w-full max-w-6xl mx-auto grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-card/70 backdrop-blur px-3 py-1 text-xs font-medium text-primary mb-5">
               <span className="landing-beacon h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
@@ -138,32 +103,30 @@ const Landing = () => {
             <SampleReportCard />
           </div>
         </div>
+        <button type="button" onClick={() => scrollToSection('lists')} className="relative mx-auto mt-10 hidden lg:inline-flex flex-col items-center gap-1 text-[10px] font-medium uppercase tracking-[0.22em] text-muted-foreground hover:text-primary">
+          See how it works
+          <ChevronDown className="story-cue h-4 w-4" aria-hidden="true" />
+        </button>
       </section>
 
-      <section className="px-4 py-10 md:py-14">
-        <div className="max-w-6xl mx-auto">
-          {tickerItems.length > 0 && (
-            <div className="marquee-mask relative max-w-4xl mx-auto mb-10 overflow-hidden" aria-label="Recent public wallet checks">
-              <div className="marquee-track gap-3 py-2">
-                {[...tickerItems, ...tickerItems].map((item, i) => (
-                  <div key={i} className={`flex items-center gap-2 shrink-0 px-3.5 py-1.5 rounded-md border text-xs font-mono bg-card/40 ${verdictStyles[item.verdict]}`}>
-                    <span className="font-semibold uppercase text-[10px]">{item.verdict}</span>
-                    <span className="opacity-80">{item.addr}</span>
-                    <span className="opacity-60">· {item.label}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-          <div className="flex items-center gap-4 mb-6"><h2 className="text-xl font-semibold shrink-0">What Rìan does</h2><div className="h-px flex-1 bg-border/60" /></div>
-          <FeatureBento />
-        </div>
-      </section>
+      <LandingStory />
 
       {/* Quick Start Demo Section */}
-      <section className="px-4 py-12 md:py-16 border-t border-border/50">
+      <section id="try" className="bg-mesh scroll-mt-16 px-4 py-16 md:py-20">
         <div className="max-w-4xl mx-auto">
+          <p className="mb-6 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-primary">
+            <span className="h-px w-8 bg-primary/60" aria-hidden="true" />
+            06 · Try it
+          </p>
           <QuickStartDemo onTryDemo={handleTryDemo} />
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm">
+            <Button onClick={() => setShowEarlyAccess(true)} size="lg" className="bg-aurora border-0 font-semibold text-primary-foreground hover:opacity-90">
+              Book a demo for your team
+            </Button>
+            <Link to="/health" className="inline-flex items-center gap-1.5 text-primary hover:underline">
+              Check a wallet's token approvals <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -324,6 +287,8 @@ const Landing = () => {
           </div>
         </div>
       </footer>
+
+      <StoryNav />
 
       {/* Modals */}
       <EarlyAccessModal
