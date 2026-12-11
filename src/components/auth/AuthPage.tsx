@@ -179,7 +179,7 @@ export function AuthPage() {
               </h1>
             </div>
             <CardTitle className="text-xl text-slate-700 dark:text-slate-300">
-              Blockchain Intelligence Platform
+              Digital Asset Risk Intelligence
             </CardTitle>
           </CardHeader>
           

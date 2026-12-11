@@ -37,8 +37,8 @@ export function AppHeader({ actions, leading, subtitle }: AppHeaderProps) {
               <span className="text-base font-bold tracking-tight block">
                 <span className="text-aurora">Rìan</span> Intelligence
               </span>
-              <span className="text-[10px] text-muted-foreground uppercase tracking-widest">
-                {subtitle ?? 'Blockchain Investigation Platform'}
+              <span className="block text-[10px] text-muted-foreground uppercase tracking-widest">
+                {subtitle ?? 'Digital Asset Risk Intelligence'}
               </span>
             </div>
           </NavLink>
