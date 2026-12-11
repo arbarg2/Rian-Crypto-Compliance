@@ -45,7 +45,7 @@ export default function HealthReportPage() {
         path={`/health/report/${id ?? ""}`}
       />
       <div className="pointer-events-none absolute inset-0 opacity-60">
-        <div className="absolute -top-40 -left-32 w-[36rem] h-[36rem] rounded-full bg-neon-cyan/10 blur-[120px]" />
+        <div className="absolute -top-40 -left-32 w-[36rem] h-[36rem] rounded-full bg-primary/10 blur-[120px]" />
         <div className="absolute -bottom-40 -right-32 w-[36rem] h-[36rem] rounded-full bg-neon-violet/10 blur-[120px]" />
       </div>
 

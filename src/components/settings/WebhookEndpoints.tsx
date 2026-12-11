@@ -118,7 +118,7 @@ const WebhookEndpoints: React.FC = () => {
   return (
     <Card className="p-6 space-y-5">
       <div className="flex items-center gap-2">
-        <Webhook className="h-5 w-5 text-neon-cyan" />
+        <Webhook className="h-5 w-5 text-primary" />
         <div>
           <h3 className="font-semibold tracking-tight">Signed alert webhooks</h3>
           <p className="text-xs text-muted-foreground">
@@ -140,7 +140,7 @@ const WebhookEndpoints: React.FC = () => {
       </div>
 
       {newSecret && (
-        <div className="rounded-lg border border-neon-cyan/30 bg-neon-cyan/5 p-3">
+        <div className="rounded-lg border border-primary/30 bg-primary/5 p-3">
           <p className="mb-1 text-xs font-medium">Signing secret — shown once, store it now</p>
           <div className="flex items-center gap-2">
             <Mono className="flex-1 break-all text-[11px]">{newSecret}</Mono>

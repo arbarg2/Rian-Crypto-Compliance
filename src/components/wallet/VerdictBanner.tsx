@@ -73,7 +73,7 @@ const RiskGauge = ({ score, tier }: RiskGaugeProps) => {
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={dashOffset}
-          style={{ filter: `drop-shadow(0 0 8px ${classes.stroke})` }}
+          style={{ filter: `drop-shadow(0 0 3px ${classes.stroke})` }}
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-end pb-1">

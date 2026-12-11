@@ -206,9 +206,9 @@ const Index = () => {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="relative w-14 h-14">
-          <div className="absolute inset-0 rounded-full border-2 border-neon-cyan/20" />
-          <div className="absolute inset-0 rounded-full border-2 border-neon-cyan border-t-transparent animate-spin" />
-          <div className="absolute inset-0 rounded-full bg-neon-cyan/20 blur-xl animate-glow-pulse" />
+          <div className="absolute inset-0 rounded-full border-2 border-primary/20" />
+          <div className="absolute inset-0 rounded-full border-2 border-primary border-t-transparent animate-spin" />
+          <div className="absolute inset-0 rounded-full bg-primary/20 blur-xl animate-glow-pulse" />
         </div>
       </div>
     );
@@ -224,9 +224,9 @@ const Index = () => {
         <div className="min-h-screen bg-background flex items-center justify-center">
           <div className="text-center">
             <div className="relative w-14 h-14 mx-auto mb-4">
-              <div className="absolute inset-0 rounded-full border-2 border-neon-cyan/20" />
-              <div className="absolute inset-0 rounded-full border-2 border-neon-cyan border-t-transparent animate-spin" />
-              <div className="absolute inset-0 rounded-full bg-neon-cyan/20 blur-xl animate-glow-pulse" />
+              <div className="absolute inset-0 rounded-full border-2 border-primary/20" />
+              <div className="absolute inset-0 rounded-full border-2 border-primary border-t-transparent animate-spin" />
+              <div className="absolute inset-0 rounded-full bg-primary/20 blur-xl animate-glow-pulse" />
             </div>
             <p className="text-muted-foreground text-sm">Loading record data…</p>
           </div>
@@ -286,10 +286,10 @@ const Index = () => {
               <h2 className="text-[11px] text-muted-foreground uppercase tracking-widest font-semibold">
                 Investigate a Wallet Address
               </h2>
-              <span className="text-[10px] uppercase tracking-widest text-neon-lime flex items-center gap-1.5">
+              <span className="text-[10px] uppercase tracking-widest text-success flex items-center gap-1.5">
                 <span className="relative flex h-1.5 w-1.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-neon-lime opacity-75" />
-                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-neon-lime" />
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75" />
+                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-success" />
                 </span>
                 Live
               </span>

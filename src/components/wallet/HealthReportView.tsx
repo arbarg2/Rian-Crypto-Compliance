@@ -43,8 +43,8 @@ export const verdictMeta: Record<Verdict, {
     sub: "No sanctioned, scam or mixer counterparties found in your history.",
     tone: "text-risk-low",
     ring: "border-risk-low/40",
-    glow: "shadow-[0_0_80px_-10px_hsl(var(--risk-low)/0.6)]",
-    grad: "from-risk-low/20 via-neon-lime/10 to-transparent",
+    glow: "shadow-[0_18px_60px_-24px_hsl(var(--risk-low)/0.35)]",
+    grad: "from-risk-low/20 via-risk-low/5 to-transparent",
     icon: CheckCircle2,
   },
   caution: {
@@ -52,8 +52,8 @@ export const verdictMeta: Record<Verdict, {
     sub: "Worth reviewing before you use this wallet for anything sensitive.",
     tone: "text-risk-medium",
     ring: "border-risk-medium/40",
-    glow: "shadow-[0_0_80px_-10px_hsl(var(--risk-medium)/0.6)]",
-    grad: "from-risk-medium/20 via-neon-magenta/10 to-transparent",
+    glow: "shadow-[0_18px_60px_-24px_hsl(var(--risk-medium)/0.35)]",
+    grad: "from-risk-medium/20 via-neon-violet/5 to-transparent",
     icon: AlertTriangle,
   },
   danger: {
@@ -61,8 +61,8 @@ export const verdictMeta: Record<Verdict, {
     sub: "This wallet has touched sanctioned, scam or mixer addresses.",
     tone: "text-risk-critical",
     ring: "border-risk-critical/50",
-    glow: "shadow-[0_0_100px_-10px_hsl(var(--risk-critical)/0.7)]",
-    grad: "from-risk-critical/25 via-neon-magenta/10 to-transparent",
+    glow: "shadow-[0_18px_60px_-24px_hsl(var(--risk-critical)/0.35)]",
+    grad: "from-risk-critical/25 via-neon-violet/5 to-transparent",
     icon: ShieldAlert,
   },
 };

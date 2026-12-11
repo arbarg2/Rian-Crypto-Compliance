@@ -12,8 +12,8 @@
   --secondary-foreground: 220 14% 11%;
   --muted: 210 40% 96%;
   --muted-foreground: 215.4 16.3% 46.9%;
-  --accent: 185 84% 48%;           /* Turquoise accent */
-  --accent-variant: 188 94% 42%;   /* Deep turquoise */
+  --accent: 246 78% 66%;           /* Soft periwinkle accent */
+  --accent-variant: 250 70% 58%;   /* Deeper periwinkle */
   --accent-foreground: 0 0% 100%;
   --success: 142 71% 30%;          /* Emerald green */
   --success-foreground: 0 0% 100%;
@@ -31,7 +31,7 @@
   --popover: 0 0% 100%;
   --popover-foreground: 220 14% 11%;
   --chart-1: 217 91% 58%;
-  --chart-2: 185 84% 48%;
+  --chart-2: 202 80% 52%;
   --chart-3: 142 71% 30%;
   --chart-4: 38 92% 32%;
   --chart-5: 280 100% 70%;
@@ -41,8 +41,8 @@
   --ocean: 217 91% 58%;
   --ocean-light: 220 85% 65%;
   --ocean-foreground: 0 0% 100%;
-  --turquoise: 185 84% 48%;
-  --turquoise-light: 188 94% 52%;
+  --turquoise: 202 80% 52%;
+  --turquoise-light: 204 85% 62%;
   --turquoise-foreground: 0 0% 100%;
   --crystal: 210 40% 98%;
   --crystal-foreground: 220 14% 11%;
@@ -52,7 +52,7 @@
   --amber-foreground: 0 0% 100%;
   
   /* Legacy Semantic Colors (for compatibility) */
-  --teal: 185 84% 48%;
+  --teal: 202 80% 52%;
   --teal-foreground: 0 0% 100%;
   --blue: 217 91% 58%;
   --blue-foreground: 0 0% 100%;
@@ -61,9 +61,9 @@
   
   /* Gradient Definitions */
   --gradient-ocean: linear-gradient(135deg, hsl(217 91% 58%), hsl(220 85% 65%));
-  --gradient-turquoise: linear-gradient(135deg, hsl(185 84% 48%), hsl(188 94% 52%));
+  --gradient-turquoise: linear-gradient(135deg, hsl(202 80% 52%), hsl(204 85% 62%));
   --gradient-crystal: linear-gradient(180deg, hsl(210 40% 100%), hsl(210 40% 96%));
-  --gradient-sunset: linear-gradient(135deg, hsl(217 91% 58%), hsl(185 84% 48%));
+  --gradient-sunset: linear-gradient(135deg, hsl(217 91% 58%), hsl(246 78% 66%));
   
   /* Sidebar Colors */
   --sidebar-background: 0 0% 100%;
@@ -104,8 +104,8 @@
   --secondary-foreground: 220 9% 90%;
   --muted: 220 26% 14%;
   --muted-foreground: 220 12% 65%;
-  --accent: 185 84% 55%;           /* Vibrant turquoise */
-  --accent-variant: 188 94% 48%;   /* Deep turquoise */
+  --accent: 246 90% 78%;           /* Soft periwinkle accent */
+  --accent-variant: 250 80% 70%;   /* Deeper periwinkle */
   --accent-foreground: 220 26% 14%;
   --success: 142 71% 55%;          /* Bright emerald */
   --success-foreground: 220 26% 14%;
@@ -123,7 +123,7 @@
   --popover: 220 26% 9%;
   --popover-foreground: 220 9% 95%;
   --chart-1: 217 91% 70%;
-  --chart-2: 185 84% 55%;
+  --chart-2: 202 85% 66%;
   --chart-3: 142 71% 55%;
   --chart-4: 38 92% 60%;
   --chart-5: 280 100% 75%;
@@ -132,8 +132,8 @@
   --ocean: 217 91% 70%;
   --ocean-light: 220 85% 75%;
   --ocean-foreground: 220 26% 14%;
-  --turquoise: 185 84% 55%;
-  --turquoise-light: 188 94% 58%;
+  --turquoise: 202 85% 66%;
+  --turquoise-light: 204 88% 72%;
   --turquoise-foreground: 220 26% 14%;
   --crystal: 220 26% 14%;
   --crystal-foreground: 220 9% 90%;
@@ -143,7 +143,7 @@
   --amber-foreground: 220 26% 14%;
   
   /* Legacy Semantic Colors (for compatibility) */
-  --teal: 185 84% 55%;
+  --teal: 202 85% 66%;
   --teal-foreground: 220 26% 14%;
   --blue: 217 91% 70%;
   --blue-foreground: 220 26% 14%;
@@ -152,9 +152,9 @@
   
   /* Gradient Definitions for Dark Mode */
   --gradient-ocean: linear-gradient(135deg, hsl(217 91% 70%), hsl(220 85% 75%));
-  --gradient-turquoise: linear-gradient(135deg, hsl(185 84% 55%), hsl(188 94% 58%));
+  --gradient-turquoise: linear-gradient(135deg, hsl(202 85% 66%), hsl(204 88% 72%));
   --gradient-crystal: linear-gradient(180deg, hsl(220 26% 16%), hsl(220 26% 12%));
-  --gradient-sunset: linear-gradient(135deg, hsl(217 91% 70%), hsl(185 84% 55%));
+  --gradient-sunset: linear-gradient(135deg, hsl(217 91% 70%), hsl(246 90% 78%));
   
   /* Sidebar Colors for Dark Mode */
   --sidebar-background: 220 26% 9%;    /* Slightly elevated dark */
@@ -353,7 +353,7 @@
       radial-gradient(at 15% 20%, hsl(var(--neon-cyan) / 0.18) 0px, transparent 50%),
       radial-gradient(at 85% 10%, hsl(var(--neon-violet) / 0.22) 0px, transparent 50%),
       radial-gradient(at 50% 90%, hsl(var(--neon-magenta) / 0.15) 0px, transparent 55%),
-      radial-gradient(at 90% 80%, hsl(var(--accent) / 0.18) 0px, transparent 50%);
+      radial-gradient(at 90% 80%, hsl(var(--primary) / 0.14) 0px, transparent 50%);
   }
 
   .glow-cyan { box-shadow: var(--shadow-glow-cyan); }
@@ -365,9 +365,9 @@
     border: 1px solid hsl(var(--border));
   }
   .border-glow:hover {
-    border-color: hsl(var(--neon-cyan) / 0.7);
-    box-shadow: 0 0 0 1px hsl(var(--neon-cyan) / 0.4), 0 0 30px hsl(var(--neon-cyan) / 0.35);
-    transform: translateY(-3px);
+    border-color: hsl(var(--primary) / 0.4);
+    box-shadow: 0 14px 34px -18px hsl(var(--primary) / 0.35);
+    transform: translateY(-2px);
   }
 
   .ring-neon:focus-visible {
@@ -403,6 +403,6 @@
   50% { transform: translateY(-10px); }
 }
 @keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 0 20px hsl(var(--neon-cyan) / 0.4); }
-  50% { box-shadow: 0 0 50px hsl(var(--neon-cyan) / 0.8), 0 0 80px hsl(var(--neon-violet) / 0.4); }
+  0%, 100% { box-shadow: 0 0 16px hsl(var(--primary) / 0.15); }
+  50% { box-shadow: 0 0 28px hsl(var(--primary) / 0.28), 0 0 44px hsl(var(--neon-violet) / 0.14); }
 }

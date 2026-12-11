@@ -38,7 +38,7 @@ const CodeBlock: React.FC<{ code: string; label?: string }> = ({ code, label }) 
 const Method: React.FC<{ m: string }> = ({ m }) => (
   <Badge
     variant="outline"
-    className={`font-mono text-[10px] ${m === 'GET' ? 'text-neon-cyan border-neon-cyan/40' : 'text-neon-violet border-neon-violet/40'}`}
+    className={`font-mono text-[10px] ${m === 'GET' ? 'text-primary border-primary/40' : 'text-neon-violet border-neon-violet/40'}`}
   >
     {m}
   </Badge>

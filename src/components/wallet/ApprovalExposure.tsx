@@ -96,7 +96,7 @@ export default function ApprovalExposure({ approvals }: { approvals?: ApprovalSu
                   href={`https://etherscan.io/address/${a.spender}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs text-neon-cyan hover:underline flex items-center gap-1 shrink-0"
+                  className="text-xs text-primary hover:underline flex items-center gap-1 shrink-0"
                 >
                   Inspect <ExternalLink className="w-3 h-3" />
                 </a>

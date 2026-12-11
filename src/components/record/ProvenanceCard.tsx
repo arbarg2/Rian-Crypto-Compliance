@@ -88,7 +88,7 @@ const ProvenanceCard: React.FC<ProvenanceCardProps> = ({ address }) => {
     <Card className="p-6 space-y-5 border-glow">
       <div className="flex items-start justify-between gap-4">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="h-5 w-5 text-neon-cyan" />
+          <ShieldCheck className="h-5 w-5 text-primary" />
           <div>
             <h3 className="font-semibold tracking-tight">Decision provenance</h3>
             <p className="text-xs text-muted-foreground">
@@ -113,7 +113,7 @@ const ProvenanceCard: React.FC<ProvenanceCardProps> = ({ address }) => {
         </Field>
         <Field icon={<Hash className="h-3.5 w-3.5" />} label="Evidence hash">
           <button
-            className="inline-flex items-center gap-1 text-xs hover:text-neon-cyan transition-colors"
+            className="inline-flex items-center gap-1 text-xs hover:text-primary transition-colors"
             onClick={() => latest.payload_hash && copy(latest.payload_hash, 'Evidence hash')}
           >
             <Mono>{latest.payload_hash ? `${latest.payload_hash.slice(0, 12)}…` : '—'}</Mono>

@@ -37,8 +37,8 @@ const verdictMeta: Record<Verdict, { label: string; sub: string; tone: string; r
     sub: "No major red flags found.",
     tone: "text-risk-low",
     ring: "ring-risk-low/40 border-risk-low/40",
-    glow: "shadow-[0_0_80px_-10px_hsl(var(--risk-low)/0.7)]",
-    gradient: "from-risk-low/20 via-neon-lime/10 to-transparent",
+    glow: "shadow-[0_18px_60px_-24px_hsl(var(--risk-low)/0.35)]",
+    gradient: "from-risk-low/20 via-risk-low/5 to-transparent",
     icon: CheckCircle2,
   },
   caution: {
@@ -46,8 +46,8 @@ const verdictMeta: Record<Verdict, { label: string; sub: string; tone: string; r
     sub: "Some signals worth reviewing before you send.",
     tone: "text-risk-medium",
     ring: "ring-risk-medium/40 border-risk-medium/40",
-    glow: "shadow-[0_0_80px_-10px_hsl(var(--risk-medium)/0.7)]",
-    gradient: "from-risk-medium/20 via-neon-magenta/10 to-transparent",
+    glow: "shadow-[0_18px_60px_-24px_hsl(var(--risk-medium)/0.35)]",
+    gradient: "from-risk-medium/20 via-neon-violet/5 to-transparent",
     icon: AlertTriangle,
   },
   danger: {
@@ -55,8 +55,8 @@ const verdictMeta: Record<Verdict, { label: string; sub: string; tone: string; r
     sub: "High-risk wallet. Funds could be lost or frozen.",
     tone: "text-risk-critical",
     ring: "ring-risk-critical/50 border-risk-critical/50",
-    glow: "shadow-[0_0_100px_-10px_hsl(var(--risk-critical)/0.8)]",
-    gradient: "from-risk-critical/25 via-neon-magenta/10 to-transparent",
+    glow: "shadow-[0_18px_60px_-24px_hsl(var(--risk-critical)/0.35)]",
+    gradient: "from-risk-critical/25 via-neon-violet/5 to-transparent",
     icon: ShieldAlert,
   },
 };
@@ -68,7 +68,7 @@ function SafeHeader() {
         <Link to="/safe" className="flex items-center gap-2 group">
           <div className="relative">
             <Shield className="w-7 h-7 text-primary transition-transform group-hover:scale-110" />
-            <div className="absolute inset-0 bg-neon-cyan/40 blur-xl -z-10 animate-glow-pulse" />
+            <div className="absolute inset-0 bg-primary/40 blur-xl -z-10 animate-glow-pulse" />
           </div>
           <div className="leading-tight">
             <div className="text-lg font-bold tracking-tight">Rìan <span className="text-aurora">Safe</span></div>
@@ -125,7 +125,7 @@ function VerdictCard({ result }: { result: CheckResult }) {
           <div className="mt-2"><RiskScoreDisclosure /></div>
           {result.evidence_basis && (
             <div className="flex items-center gap-1.5 mt-3 text-[11px] text-muted-foreground/80">
-              <Shield className="w-3.5 h-3.5 text-neon-cyan/70" />
+              <Shield className="w-3.5 h-3.5 text-primary/70" />
               <span>
                 Screened against OFAC SDN
                 {result.evidence_basis.malicious_count ? (
@@ -150,7 +150,7 @@ function ReasonsList({ reasons }: { reasons: CheckResult["reasons"] }) {
   return (
     <Card className="p-6 bg-card/60 backdrop-blur-xl border-border/60 animate-fade-in">
       <h3 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground mb-4 flex items-center gap-2">
-        <Sparkles className="w-4 h-4 text-neon-cyan" /> Why
+        <Sparkles className="w-4 h-4 text-primary" /> Why
       </h3>
       <ul className="space-y-3">
         {reasons.map((r, i) => (
@@ -177,7 +177,7 @@ function StatsGrid({ result }: { result: CheckResult }) {
   return (
     <div className="grid grid-cols-2 md:grid-cols-5 gap-3 animate-fade-in">
       {stats.map((s) => (
-        <Card key={s.label} className="p-4 bg-card/40 border-border/50 hover:border-neon-cyan/40 transition-colors">
+        <Card key={s.label} className="p-4 bg-card/40 border-border/50 hover:border-primary/40 transition-colors">
           <div className="text-[10px] uppercase tracking-widest text-muted-foreground mb-1">{s.label}</div>
           <div className={`text-base font-semibold tabular-nums ${s.danger ? "text-risk-critical" : ""}`}>{s.value}</div>
         </Card>
@@ -293,7 +293,7 @@ export function RecentChecksStrip() {
       <div className="flex flex-wrap gap-2">
         {items.map((c) => (
           <div key={c.address} className="group relative">
-            <Link to={`/safe/check/${c.address}`} className={`flex items-center gap-2 px-3 py-2 rounded-lg border bg-card/50 backdrop-blur-md hover:border-neon-cyan/50 transition-colors ${tone[c.verdict]}`}>
+            <Link to={`/safe/check/${c.address}`} className={`flex items-center gap-2 px-3 py-2 rounded-lg border bg-card/50 backdrop-blur-md hover:border-primary/50 transition-colors ${tone[c.verdict]}`}>
               <span className={`w-1.5 h-1.5 rounded-full ${c.verdict === "safe" ? "bg-risk-low" : c.verdict === "caution" ? "bg-risk-medium" : "bg-risk-critical"}`} />
               <span className="font-mono text-xs">{c.address.slice(0, 6)}…{c.address.slice(-4)}</span>
               <span className="text-[10px] text-muted-foreground uppercase">{c.network}</span>
@@ -355,10 +355,10 @@ export function SafeCheckRunner({ address, onResult }: { address: string; onResu
         <div className="absolute inset-0 bg-mesh opacity-40 pointer-events-none" />
         <div className="relative flex flex-col items-center gap-5">
           <div className="relative w-20 h-20">
-            <div className="absolute inset-0 rounded-full border-2 border-neon-cyan/20" />
-            <div className="absolute inset-0 rounded-full border-2 border-neon-cyan border-t-transparent animate-spin" />
-            <div className="absolute inset-0 rounded-full bg-neon-cyan/20 blur-xl animate-glow-pulse" />
-            <Shield className="absolute inset-0 m-auto w-8 h-8 text-neon-cyan" />
+            <div className="absolute inset-0 rounded-full border-2 border-primary/20" />
+            <div className="absolute inset-0 rounded-full border-2 border-primary border-t-transparent animate-spin" />
+            <div className="absolute inset-0 rounded-full bg-primary/20 blur-xl animate-glow-pulse" />
+            <Shield className="absolute inset-0 m-auto w-8 h-8 text-primary" />
           </div>
           <div className="text-center">
             <div className="font-semibold text-base">Checking the chain…</div>
@@ -496,14 +496,14 @@ export default function Safe() {
       <Seo title="Safe Check — Is This Wallet Safe to Send To?" description="Paste any BTC, ETH or Solana address and get a plain-English safety verdict before you transact. Free instant scam and sanctions check." path="/safe" />
       {/* Aurora background */}
       <div className="absolute inset-0 bg-mesh opacity-60 pointer-events-none" />
-      <div className="absolute top-20 -left-32 w-96 h-96 rounded-full bg-neon-cyan/10 blur-3xl animate-float pointer-events-none" />
+      <div className="absolute top-20 -left-32 w-96 h-96 rounded-full bg-primary/10 blur-3xl animate-float pointer-events-none" />
       <div className="absolute top-40 -right-32 w-96 h-96 rounded-full bg-neon-violet/10 blur-3xl animate-float pointer-events-none" style={{ animationDelay: "1.5s" }} />
 
       <div className="relative">
         <SafeHeader />
         <main className="max-w-3xl mx-auto px-4 pt-12 md:pt-20 pb-16">
           <div className="text-center mb-10 animate-fade-in">
-            <Badge variant="outline" className="mb-4 border-neon-cyan/40 text-neon-cyan bg-neon-cyan/5">
+            <Badge variant="outline" className="mb-4 border-primary/40 text-primary bg-primary/5">
               <Sparkles className="w-3 h-3 mr-1" /> Free • No login needed
             </Badge>
             <h1 className="text-4xl md:text-6xl font-black tracking-tight leading-[1.05]">
@@ -519,8 +519,8 @@ export default function Safe() {
 
 
           <form onSubmit={submit} className="relative group">
-            <div className="absolute -inset-1 bg-gradient-to-r from-neon-cyan via-neon-violet to-neon-magenta rounded-2xl opacity-40 blur-xl group-focus-within:opacity-70 transition-opacity -z-10 animate-glow-pulse" />
-            <Card className="p-2 flex gap-2 border-2 border-primary/30 bg-card/90 backdrop-blur-xl shadow-2xl group-focus-within:border-neon-cyan/60 transition-colors">
+            <div className="absolute -inset-1 bg-gradient-to-r from-primary via-neon-violet to-neon-violet rounded-2xl opacity-20 blur-xl group-focus-within:opacity-40 transition-opacity -z-10 animate-glow-pulse" />
+            <Card className="p-2 flex gap-2 border-2 border-primary/30 bg-card/90 backdrop-blur-xl shadow-2xl group-focus-within:border-primary/60 transition-colors">
               <Search className="w-5 h-5 text-muted-foreground self-center ml-3" />
               <Input
                 autoFocus
@@ -537,9 +537,9 @@ export default function Safe() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-10">
             {[
-              { icon: Zap, t: "Instant verdict", d: "Plain-English answer in under 2 seconds.", color: "text-neon-cyan", bg: "bg-neon-cyan/10" },
+              { icon: Zap, t: "Instant verdict", d: "Plain-English answer in under 2 seconds.", color: "text-primary", bg: "bg-primary/10" },
               { icon: ShieldAlert, t: "OFAC sanctions", d: "Real OFAC SDN list, synced daily.", color: "text-neon-violet", bg: "bg-neon-violet/10" },
-              { icon: Lock, t: "Read-only", d: "We never touch your wallet or funds.", color: "text-neon-lime", bg: "bg-neon-lime/10" },
+              { icon: Lock, t: "Read-only", d: "We never touch your wallet or funds.", color: "text-success", bg: "bg-success/10" },
             ].map((f, i) => (
               <Card key={i} className="p-5 bg-card/40 border-border/50 border-glow">
                 <div className={`w-9 h-9 rounded-lg flex items-center justify-center ${f.bg} mb-3`}>
@@ -554,7 +554,7 @@ export default function Safe() {
           <RecentChecksStrip />
 
           <div className="text-center mt-12 text-xs text-muted-foreground">
-            Need full investigation tools? <Link to="/dashboard" className="text-neon-cyan hover:underline">Open the Pro Console →</Link>
+            Need full investigation tools? <Link to="/dashboard" className="text-primary hover:underline">Open the Pro Console →</Link>
           </div>
         </main>
       </div>
