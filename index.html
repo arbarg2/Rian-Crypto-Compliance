@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <script>
+      // Apply the saved theme before first paint (dark unless light was chosen); ThemeContext keeps it in sync.
+      try { if (localStorage.getItem('darkMode') !== 'false') document.documentElement.classList.add('dark'); } catch (e) { document.documentElement.classList.add('dark'); }
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Rìan — Blockchain Intelligence & Compliance</title>

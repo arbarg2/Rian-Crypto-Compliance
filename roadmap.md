@@ -24,3 +24,10 @@
 
 - [x] Improve light-mode accent and risk-label contrast without changing dark mode.
 - [x] Verify theme switching, persistence, public pages and populated signed-in screens in both modes.
+
+# Landing page upgrade
+
+- [x] Wallet search and sample chips in the hero, opening the real Safe Check.
+- [x] Labelled example report preview beside the hero.
+- [x] Feature grid with real list figures replacing the generic card rows.
+- [x] Verify desktop, the 730px view, mobile, both themes and existing actions.

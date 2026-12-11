@@ -1,15 +1,16 @@
 import Seo from '@/components/Seo';
 import React, { useEffect, useState } from 'react';
-import { Shield, Eye, CheckCircle, ArrowRight, Twitter, Linkedin, Zap, Globe, Users, GitBranch, FileCheck2 } from 'lucide-react';
+import { Shield, Twitter, Linkedin } from 'lucide-react';
 import { useDemoWalletAnalysis } from '@/hooks/useDemoWalletAnalysis';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import EarlyAccessModal from '@/components/auth/EarlyAccessModal';
 import { QuickStartDemo } from '@/components/QuickStartDemo';
 import ForensicBackdrop from '@/components/landing/ForensicBackdrop';
+import HeroScanner from '@/components/landing/HeroScanner';
+import SampleReportCard from '@/components/landing/SampleReportCard';
+import FeatureBento from '@/components/landing/FeatureBento';
 import './landing.css';
 import { useNavigate, Link } from 'react-router-dom';
 import { fetchRecentPublicChecks } from '@/services/referenceLookup';
@@ -109,52 +110,37 @@ const Landing = () => {
         </div>
       </header>
 
-      {/* Hero: concise offer, with decorative forensic routes, not mock findings. */}
-      <section className="landing-hero relative px-4 pt-10 pb-8 md:pt-14 md:pb-10 overflow-hidden border-b border-border/60">
+      {/* Hero: search first. The report beside it is a labelled example, not a wallet finding. */}
+      <section className="landing-hero relative px-4 pt-10 pb-12 md:pt-16 md:pb-16 overflow-hidden border-b border-border/60">
         <ForensicBackdrop />
-        <div className="max-w-5xl mx-auto text-center">
-          <p className="inline-flex items-center gap-2 text-xs font-medium text-accent mb-4">
-            <Shield className="w-3.5 h-3.5" /> CRYPTO RISK & SANCTIONS INTELLIGENCE
-          </p>
-          <h1 className="landing-brand-title text-6xl md:text-8xl font-semibold leading-none mb-4">Rìan</h1>
-          <h2 className="text-3xl md:text-5xl font-semibold leading-tight mb-5">
-            Screen the wallet.<br />
-            <span className="text-accent">Follow the evidence.</span>
-          </h2>
-          <p className="text-base md:text-lg text-foreground/65 max-w-xl mx-auto mb-6 leading-relaxed">
-            Check crypto wallets for sanctions, scams and risky counterparties.
-            Turn the findings into a clear investigation.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center items-stretch sm:items-center mb-4">
-            <Button size="lg" onClick={() => navigate('/safe')} className="bg-accent text-accent-foreground hover:bg-accent/85 px-6">
-              Run a free Safe Check <ArrowRight className="w-4 h-4" />
-            </Button>
-            <Button variant="outline" size="lg" onClick={() => setShowEarlyAccess(true)} className="border-border bg-card/60 hover:bg-secondary hover:text-foreground px-6">
-              Book a compliance demo
-            </Button>
+        <div className="max-w-6xl mx-auto grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
+          <div>
+            <p className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/5 px-3 py-1 text-xs font-medium text-accent mb-5">
+              <span className="landing-beacon h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+              OFAC list synced daily · Bitcoin · Ethereum · Solana
+            </p>
+            <h1 className="landing-brand-title text-4xl sm:text-5xl font-semibold leading-[1.08] mb-5">
+              Screen any crypto wallet<br />
+              <span className="text-accent">in seconds.</span>
+            </h1>
+            <p className="text-base md:text-lg text-foreground/65 max-w-xl mb-7 leading-relaxed">
+              Sanctions, scams and risky counterparties, checked against real lists with the evidence shown.
+            </p>
+            <HeroScanner />
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+              <button type="button" onClick={() => setShowEarlyAccess(true)} className="inline-flex items-center gap-1.5 text-foreground/80 underline underline-offset-4 hover:text-accent">
+                Book a compliance demo
+              </button>
+              <Link to="/methodology" className="text-foreground/55 underline underline-offset-4 hover:text-accent">How we score it</Link>
+            </div>
           </div>
-          <div className="flex flex-wrap justify-center items-center gap-x-3 gap-y-1 text-xs text-foreground/55">
-            <span>Bitcoin</span><span aria-hidden="true">/</span><span>Ethereum</span><span aria-hidden="true">/</span><span>Solana screening</span>
-            <span className="hidden sm:inline text-border" aria-hidden="true">|</span>
-            <Link to="/methodology" className="underline underline-offset-4 hover:text-accent">How we score it</Link>
-          </div>
-          <div className="grid grid-cols-3 max-w-xl mx-auto mt-8 md:mt-10 mb-2">
-            {[
-              { Icon: Shield, title: 'Screen', detail: 'Sanctions & scams', tone: 'text-accent border-accent/30 bg-accent/5' },
-              { Icon: GitBranch, title: 'Trace', detail: 'Counterparty trails', tone: 'text-primary border-primary/30 bg-primary/5' },
-              { Icon: FileCheck2, title: 'Review', detail: 'Evidence & case files', tone: 'text-risk-low border-risk-low/30 bg-risk-low/5' },
-            ].map(({ Icon, title, detail, tone }) => (
-              <div key={title} className="landing-signal flex flex-col items-center gap-2">
-                <div className={`w-12 h-12 rounded-lg border flex items-center justify-center ${tone}`}><Icon className="w-5 h-5" /></div>
-                <span className="text-sm font-medium">{title}</span>
-                <span className="text-[11px] text-foreground/55">{detail}</span>
-              </div>
-            ))}
+          <div className="mx-auto w-full max-w-md lg:max-w-none">
+            <SampleReportCard />
           </div>
         </div>
       </section>
 
-      <section className="px-4 py-10 md:py-12">
+      <section className="px-4 py-10 md:py-14">
         <div className="max-w-6xl mx-auto">
           {tickerItems.length > 0 && (
             <div className="marquee-mask relative max-w-4xl mx-auto mb-10 overflow-hidden" aria-label="Recent public wallet checks">
@@ -169,20 +155,8 @@ const Landing = () => {
               </div>
             </div>
           )}
-          <div className="flex items-center gap-4 mb-6"><h2 className="text-xl font-semibold shrink-0">What Rìan checks</h2><div className="h-px flex-1 bg-border/60" /></div>
-          <div className="grid md:grid-cols-3 gap-5">
-            {[
-              { Icon: Zap, color: 'text-accent', title: 'Sanctions & scam lists', body: 'The real OFAC SDN list plus thousands of Etherscan-tagged phishing and drainer addresses, re-synced daily.' },
-              { Icon: Shield, color: 'text-primary', title: 'Live token approvals', body: 'Scans your Ethereum wallet for unlimited and high-risk allowances that a contract could still drain.' },
-              { Icon: Eye, color: 'text-risk-low', title: 'Counterparty trail', body: 'Walks who a wallet has actually transacted with and flags mixers and sanctioned counterparties.' },
-            ].map(({ Icon, color, title, body }) => (
-              <div key={title} className="landing-glass rounded-lg border border-border/70 p-6 transition-colors hover:border-accent/30">
-                <Icon className={`w-6 h-6 mb-5 ${color}`} />
-                <h3 className="font-semibold text-base mb-2">{title}</h3>
-                <p className="text-sm text-foreground/60 leading-relaxed">{body}</p>
-              </div>
-            ))}
-          </div>
+          <div className="flex items-center gap-4 mb-6"><h2 className="text-xl font-semibold shrink-0">What Rìan does</h2><div className="h-px flex-1 bg-border/60" /></div>
+          <FeatureBento />
         </div>
       </section>
 
@@ -190,65 +164,6 @@ const Landing = () => {
       <section className="px-4 py-12 md:py-16 border-t border-border/50">
         <div className="max-w-4xl mx-auto">
           <QuickStartDemo onTryDemo={handleTryDemo} />
-        </div>
-      </section>
-
-      {/* Benefits Section */}
-      <section className="px-4 py-12 md:py-16 bg-card/30 border-t border-border/50">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12 animate-fade-in">
-            <h2 className="text-2xl md:text-3xl font-semibold text-foreground mb-3">
-              From a wallet check to a clearer case.
-            </h2>
-            <p className="text-base text-foreground/60 max-w-2xl mx-auto">
-              Screening, investigation and reporting — together in one workspace.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            <Card className="landing-glass rounded-lg border-border/70 transition-colors hover:border-accent/30 group">
-              <CardHeader>
-                <div className="w-12 h-12 bg-gradient-to-br from-accent/10 to-accent/20 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-200">
-                  <Globe className="w-6 h-6 text-accent" />
-                </div>
-                <CardTitle className="text-foreground">Uncover Clear Risks</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-foreground/60">
-                  Rapidly identify critical risk indicators, clearly understand transaction flows, and transform complex blockchain data into actionable insights.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="landing-glass rounded-lg border-border/70 transition-colors hover:border-accent/30 group">
-              <CardHeader>
-                <div className="w-12 h-12 bg-gradient-to-br from-primary/10 to-primary/20 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-200">
-                  <CheckCircle className="w-6 h-6 text-primary" />
-                </div>
-                <CardTitle className="text-foreground">Streamline Compliance</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-foreground/60">
-                  Automate wallet risk assessments, streamline sanctions checking, and generate regulatory-ready reports with comprehensive audit trails.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="landing-glass rounded-lg border-border/70 transition-colors hover:border-accent/30 group">
-              <CardHeader>
-                <div className="w-12 h-12 bg-risk-low/10 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-200">
-                  <Users className="w-6 h-6 text-risk-low" />
-                </div>
-                <CardTitle className="text-foreground">Built for Trust</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-foreground/60">
-                  Enterprise-grade security, multi-tenant architecture, and institutional compliance
-                  standards ensure your data remains secure and private.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
         </div>
       </section>
 
