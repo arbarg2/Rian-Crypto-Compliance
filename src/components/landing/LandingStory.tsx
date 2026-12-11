@@ -395,8 +395,8 @@ export default function LandingStory() {
         id="narrative"
         num="04"
         name="The narrative"
-        line1="Every claim cites its evidence."
-        line2="Nothing is made up."
+        line1="Audit-ready narratives."
+        line2="Backed by verifiable records."
         flip
         visual={
           <Panel left="Case narrative" right="Example wording">
@@ -418,8 +418,10 @@ export default function LandingStory() {
           </Panel>
         }
       >
+        <BigFigure>100%</BigFigure>
+        <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-primary">Verifiable evidence</p>
         <Lead>
-          Rìan drafts the case narrative for you, and each sentence points to the finding behind it. If there is no evidence, it does not say it.
+          Rìan synthesizes complex transaction trails and screening findings into a structured case narrative. Every statement directly references on-chain logs and watchlist records, ready for your compliance file or regulatory review.
         </Lead>
       </Chapter>
 
