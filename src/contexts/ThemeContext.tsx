@@ -6,19 +6,20 @@ interface ThemeContextType {
   toggleDarkMode: () => void;
 }
 
+const THEME_KEY = 'rian-theme';
+
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [isDarkMode, setIsDarkMode] = useState(() => {
     if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('darkMode');
-      return saved === 'false' ? false : true;
+      // Light is the starting look; only a choice made with the switch is remembered.
+      return localStorage.getItem(THEME_KEY) === 'dark';
     }
-    return true;
+    return false;
   });
 
   useEffect(() => {
-    localStorage.setItem('darkMode', JSON.stringify(isDarkMode));
     if (isDarkMode) {
       document.documentElement.classList.add('dark');
     } else {
@@ -27,7 +28,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, [isDarkMode]);
 
   const toggleDarkMode = () => {
-    setIsDarkMode(!isDarkMode);
+    const next = !isDarkMode;
+    localStorage.setItem(THEME_KEY, next ? 'dark' : 'light');
+    setIsDarkMode(next);
   };
 
   return (

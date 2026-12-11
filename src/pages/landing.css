@@ -1,23 +1,10 @@
 .rian-landing {
-  --landing-aurora: linear-gradient(115deg, hsl(var(--neon-cyan) / 0.06), transparent 48%, hsl(var(--neon-violet) / 0.06));
   --landing-glass: linear-gradient(140deg, hsl(var(--card) / 0.96), hsl(var(--secondary) / 0.35));
-  --landing-rim: 0 1px 0 hsl(var(--neon-cyan) / 0.12) inset, 0 16px 48px hsl(var(--background) / 0.3);
+  --landing-rim: 0 1px 0 hsl(var(--card)) inset, 0 16px 40px hsl(var(--primary) / 0.08);
   letter-spacing: 0;
 }
 .landing-hero {
   isolation: isolate;
-  background: var(--landing-aurora);
-}
-.landing-routes {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: -1;
-}
-.landing-brand-title {
-  text-shadow: 0 0 60px hsl(var(--neon-cyan) / 0.12);
 }
 .landing-glass {
   background: var(--landing-glass);
@@ -34,7 +21,7 @@
   left: calc(50% + 34px);
   width: calc(100% - 68px);
   height: 1px;
-  background: hsl(var(--accent) / 0.25);
+  background: hsl(var(--primary) / 0.25);
 }
 .landing-signal:last-child::after { display: none; }
 .rian-landing footer a, .rian-landing footer button { white-space: normal; }
@@ -48,11 +35,11 @@
 .rian-landing .fixed .text-slate-600,
 .rian-landing .fixed .text-slate-400 { color: hsl(var(--muted-foreground)); }
 .rian-landing .fixed .bg-blue-100,
-.rian-landing .fixed .bg-blue-50 { background: hsl(var(--accent) / 0.1); }
+.rian-landing .fixed .bg-blue-50 { background: hsl(var(--primary) / 0.1); }
 .rian-landing .fixed .text-blue-600,
-.rian-landing .fixed .text-blue-700 { color: hsl(var(--accent)); }
-.rian-landing .fixed .bg-blue-600 { background: hsl(var(--accent)); color: hsl(var(--accent-foreground)); }
-.rian-landing .fixed .bg-blue-600:hover { background: hsl(var(--accent) / 0.85); }
+.rian-landing .fixed .text-blue-700 { color: hsl(var(--primary)); }
+.rian-landing .fixed .bg-blue-600 { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+.rian-landing .fixed .bg-blue-600:hover { background: hsl(var(--primary) / 0.85); }
 @media (prefers-reduced-motion: reduce) {
   .rian-landing *, .rian-landing *::before, .rian-landing *::after {
     animation: none !important;
@@ -73,7 +60,7 @@
 }
 .landing-scan:focus-within::before { opacity: 1; }
 .landing-report {
-  box-shadow: var(--landing-rim), 0 0 70px hsl(var(--neon-cyan) / 0.1);
+  box-shadow: var(--landing-rim), 0 0 70px hsl(var(--neon-violet) / 0.14);
 }
 .landing-gauge {
   stroke-dashoffset: var(--gauge-to);
@@ -94,12 +81,12 @@
   transition: border-color 0.25s ease, transform 0.25s ease;
 }
 .landing-tile:hover {
-  border-color: hsl(var(--accent) / 0.4);
+  border-color: hsl(var(--primary) / 0.4);
   transform: translateY(-2px);
 }
 @keyframes landing-gauge { from { stroke-dashoffset: 157; } }
 @keyframes landing-dash { to { stroke-dashoffset: -20; } }
 @keyframes landing-beacon {
-  0% { box-shadow: 0 0 0 0 hsl(var(--accent) / 0.5); }
-  100% { box-shadow: 0 0 0 8px hsl(var(--accent) / 0); }
+  0% { box-shadow: 0 0 0 0 hsl(var(--primary) / 0.5); }
+  100% { box-shadow: 0 0 0 8px hsl(var(--primary) / 0); }
 }

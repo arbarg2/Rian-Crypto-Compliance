@@ -43,7 +43,7 @@ export function QuickStartDemo({ onTryDemo }: QuickStartDemoProps) {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-        <p className="text-xs font-medium text-accent mb-3">QUICK START</p>
+        <p className="text-xs font-medium text-primary mb-3">QUICK START</p>
         <h2 className="text-2xl md:text-3xl font-semibold text-foreground">
           Your first investigation starts here.
         </h2>
@@ -51,7 +51,7 @@ export function QuickStartDemo({ onTryDemo }: QuickStartDemoProps) {
           Choose a sample wallet. No account required.
         </p>
         </div>
-        <Badge variant="outline" className="w-fit border-accent/25 bg-accent/5 text-accent gap-2 py-1.5">
+        <Badge variant="outline" className="w-fit border-primary/25 bg-primary/5 text-primary gap-2 py-1.5">
           <Play className="w-3 h-3" /> No signup required
         </Badge>
       </div>
@@ -62,7 +62,7 @@ export function QuickStartDemo({ onTryDemo }: QuickStartDemoProps) {
       </div>
       <div className="divide-y divide-border/50">
         {demoAddresses.map((demo, index) => (
-          <div key={index} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 transition-colors hover:bg-accent/5">
+          <div key={index} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 transition-colors hover:bg-primary/5">
             <div className="flex-1 min-w-0">
               <div className="flex flex-wrap items-center gap-2 mb-2">
                 <Badge variant="outline" className="text-xs font-mono rounded-md bg-secondary/60 border-border/70">
@@ -93,7 +93,7 @@ export function QuickStartDemo({ onTryDemo }: QuickStartDemoProps) {
               <Button
                 size="sm"
                 onClick={() => onTryDemo(demo.address)}
-                className="bg-accent text-accent-foreground hover:bg-accent/85"
+                className="bg-primary text-primary-foreground hover:bg-primary/85"
               >
                 <Play className="w-3 h-3 mr-1" />
                 Try
@@ -106,7 +106,7 @@ export function QuickStartDemo({ onTryDemo }: QuickStartDemoProps) {
       <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
         {['Real-time Analysis', 'No Registration', 'Instant Results'].map(label => (
           <div key={label} className="flex items-center gap-1.5">
-            <CheckCircle className="w-3.5 h-3.5 text-accent" />
+            <CheckCircle className="w-3.5 h-3.5 text-primary" />
             <span>{label}</span>
           </div>
         ))}

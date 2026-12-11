@@ -41,7 +41,7 @@ export default function HeroScanner() {
         className="landing-scan relative"
         noValidate
       >
-        <div className="landing-glass flex items-center gap-2 rounded-xl border border-accent/30 p-1.5 pl-4 transition-colors focus-within:border-accent/70">
+        <div className="landing-glass flex items-center gap-2 rounded-xl border border-primary/30 p-1.5 pl-4 transition-colors focus-within:border-primary/70">
           <Search className="w-4 h-4 shrink-0 text-muted-foreground" aria-hidden="true" />
           <input
             value={value}
@@ -58,11 +58,11 @@ export default function HeroScanner() {
             className="min-w-0 flex-1 bg-transparent py-2.5 font-mono text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-none"
           />
           {detected && (
-            <span className="hidden sm:inline-flex shrink-0 rounded-md border border-accent/30 bg-accent/10 px-2 py-1 font-mono text-[11px] text-accent">
+            <span className="hidden sm:inline-flex shrink-0 rounded-md border border-primary/30 bg-primary/10 px-2 py-1 font-mono text-[11px] text-primary">
               {networkTag[detected]}
             </span>
           )}
-          <Button type="submit" size="lg" className="shrink-0 bg-accent px-4 text-accent-foreground hover:bg-accent/85 sm:px-5">
+          <Button type="submit" size="lg" className="shrink-0 bg-aurora border-0 px-4 font-semibold text-primary-foreground hover:opacity-90 sm:px-5">
             <span className="hidden sm:inline">Scan wallet</span>
             <span className="sm:hidden">Scan</span>
             <ArrowRight className="w-4 h-4" />
@@ -81,7 +81,7 @@ export default function HeroScanner() {
             key={sample.address}
             type="button"
             onClick={() => scan(sample.address)}
-            className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/60 px-3 py-1.5 text-xs text-foreground/80 transition-colors hover:border-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/60 px-3 py-1.5 text-xs text-foreground/80 transition-colors hover:border-primary/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <span className={`h-1.5 w-1.5 rounded-full ${sample.dot}`} aria-hidden="true" />
             {sample.label}

@@ -20,7 +20,7 @@ function TraceGraphic() {
   return (
     <svg viewBox="0 0 520 140" className="w-full" aria-hidden="true">
       {hop1.map((y) => (
-        <path key={`a${y}`} d={`M52 70 C 110 70, 110 ${y}, 168 ${y}`} className="landing-flow" stroke="hsl(var(--accent))" />
+        <path key={`a${y}`} d={`M52 70 C 110 70, 110 ${y}, 168 ${y}`} className="landing-flow" stroke="hsl(var(--primary))" />
       ))}
       {hop1.map((y, i) => (
         <path key={`b${y}`} d={`M180 ${y} C 240 ${y}, 240 ${hop2[Math.min(i, 1)]}, 304 ${hop2[Math.min(i, 1)]}`} className="landing-flow" stroke="hsl(var(--primary))" />
@@ -28,8 +28,8 @@ function TraceGraphic() {
       {hop2.map((y) => (
         <path key={`c${y}`} d={`M316 ${y} C 380 ${y}, 380 70, 444 70`} className="landing-flow" stroke="hsl(var(--risk-critical))" />
       ))}
-      <circle cx="44" cy="70" r="16" fill="hsl(var(--accent) / 0.14)" />
-      <circle cx="44" cy="70" r="6" fill="hsl(var(--accent))" />
+      <circle cx="44" cy="70" r="16" fill="hsl(var(--primary) / 0.14)" />
+      <circle cx="44" cy="70" r="6" fill="hsl(var(--primary))" />
       {hop1.map((y) => <circle key={y} cx="174" cy={y} r="5" fill="hsl(var(--primary))" />)}
       {hop2.map((y, i) => <circle key={y} cx="310" cy={y} r="5" fill={i ? 'hsl(var(--risk-medium))' : 'hsl(var(--primary))'} />)}
       <circle cx="456" cy="70" r="18" fill="hsl(var(--risk-critical) / 0.14)" />
@@ -57,7 +57,7 @@ export default function FeatureBento() {
     <div className="grid grid-cols-1 gap-5 md:grid-cols-6">
       <article className={`${tile} md:col-span-4`}>
         <div className="flex items-center justify-between gap-3">
-          <GitBranch className="h-6 w-6 text-accent" aria-hidden="true" />
+          <GitBranch className="h-6 w-6 text-primary" aria-hidden="true" />
           <span className="font-mono text-[10px] text-muted-foreground">ILLUSTRATION</span>
         </div>
         <h3 className="mt-4 text-lg font-semibold">Follows the money three hops out</h3>
@@ -104,9 +104,9 @@ export default function FeatureBento() {
         </p>
         <div className="mt-4 rounded-lg border border-border/60 bg-background/50 p-4 font-mono text-xs leading-relaxed text-foreground/80">
           The subject wallet is a direct match on the OFAC SDN list{' '}
-          <span className="rounded bg-accent/15 px-1 text-accent">[E1]</span>. Funds then reached a
+          <span className="rounded bg-primary/15 px-1 text-primary">[E1]</span>. Funds then reached a
           flagged address within two hops{' '}
-          <span className="rounded bg-accent/15 px-1 text-accent">[N2]</span>.
+          <span className="rounded bg-primary/15 px-1 text-primary">[N2]</span>.
         </div>
       </article>
 
@@ -116,13 +116,13 @@ export default function FeatureBento() {
         <p className="mt-2 text-sm leading-relaxed text-foreground/60">
           Scans an Ethereum wallet for unlimited and high-risk allowances that a contract could still drain.
         </p>
-        <Link to="/health" className="mt-4 inline-flex items-center gap-1.5 text-sm text-accent hover:underline">
+        <Link to="/health" className="mt-4 inline-flex items-center gap-1.5 text-sm text-primary hover:underline">
           Check a wallet's approvals <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </article>
 
       <article className={`${tile} md:col-span-4`}>
-        <Workflow className="h-6 w-6 text-accent" aria-hidden="true" />
+        <Workflow className="h-6 w-6 text-primary" aria-hidden="true" />
         <h3 className="mt-4 text-lg font-semibold">From a wallet check to a case file</h3>
         <p className="mt-2 max-w-lg text-sm leading-relaxed text-foreground/60">
           Flag a wallet, open a case and move it through review with notes and an audit trail.
@@ -142,7 +142,7 @@ export default function FeatureBento() {
         <h3 className="mt-4 text-lg font-semibold">Three chains, no account</h3>
         <div className="mt-4 flex flex-wrap gap-2">
           {['Bitcoin', 'Ethereum', 'Solana'].map((chain) => (
-            <span key={chain} className="rounded-md border border-accent/30 bg-accent/10 px-2.5 py-1 font-mono text-xs text-accent">{chain}</span>
+            <span key={chain} className="rounded-md border border-primary/30 bg-primary/10 px-2.5 py-1 font-mono text-xs text-primary">{chain}</span>
           ))}
         </div>
         <p className="mt-4 text-sm leading-relaxed text-foreground/60">

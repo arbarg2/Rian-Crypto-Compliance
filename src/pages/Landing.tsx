@@ -7,7 +7,6 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { ScrollArea } from '@/components/ui/scroll-area';
 import EarlyAccessModal from '@/components/auth/EarlyAccessModal';
 import { QuickStartDemo } from '@/components/QuickStartDemo';
-import ForensicBackdrop from '@/components/landing/ForensicBackdrop';
 import HeroScanner from '@/components/landing/HeroScanner';
 import SampleReportCard from '@/components/landing/SampleReportCard';
 import FeatureBento from '@/components/landing/FeatureBento';
@@ -86,7 +85,7 @@ const Landing = () => {
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3 animate-fade-in">
               <div className="relative">
-                <Shield className="w-9 h-9 text-accent" />
+                <Shield className="w-9 h-9 text-primary" />
 
               </div>
               <div className="text-2xl font-semibold">Rìan</div>
@@ -95,7 +94,7 @@ const Landing = () => {
               <Button
                 variant="ghost"
                 onClick={() => navigate('/safe')}
-                className="hidden sm:inline-flex hover:text-accent"
+                className="hidden sm:inline-flex hover:text-primary"
               >
                 Safe Check
               </Button>
@@ -111,27 +110,28 @@ const Landing = () => {
       </header>
 
       {/* Hero: search first. The report beside it is a labelled example, not a wallet finding. */}
-      <section className="landing-hero relative px-4 pt-10 pb-12 md:pt-16 md:pb-16 overflow-hidden border-b border-border/60">
-        <ForensicBackdrop />
-        <div className="max-w-6xl mx-auto grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
+      <section className="landing-hero bg-mesh relative px-4 pt-10 pb-12 md:pt-16 md:pb-16 overflow-hidden border-b border-border/60">
+        <div className="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-neon-cyan/20 blur-3xl animate-float" aria-hidden="true" />
+        <div className="pointer-events-none absolute top-40 right-1/4 w-[28rem] h-[28rem] rounded-full bg-neon-violet/20 blur-3xl animate-float" style={{ animationDelay: '1.5s' }} aria-hidden="true" />
+        <div className="relative max-w-6xl mx-auto grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/5 px-3 py-1 text-xs font-medium text-accent mb-5">
-              <span className="landing-beacon h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+            <p className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-card/70 backdrop-blur px-3 py-1 text-xs font-medium text-primary mb-5">
+              <span className="landing-beacon h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
               OFAC list synced daily · Bitcoin · Ethereum · Solana
             </p>
-            <h1 className="landing-brand-title text-4xl sm:text-5xl font-semibold leading-[1.08] mb-5">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06] mb-5">
               Screen any crypto wallet<br />
-              <span className="text-accent">in seconds.</span>
+              <span className="text-aurora">in seconds.</span>
             </h1>
             <p className="text-base md:text-lg text-foreground/65 max-w-xl mb-7 leading-relaxed">
               Sanctions, scams and risky counterparties, checked against real lists with the evidence shown.
             </p>
             <HeroScanner />
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-              <button type="button" onClick={() => setShowEarlyAccess(true)} className="inline-flex items-center gap-1.5 text-foreground/80 underline underline-offset-4 hover:text-accent">
+              <button type="button" onClick={() => setShowEarlyAccess(true)} className="inline-flex items-center gap-1.5 text-foreground/80 underline underline-offset-4 hover:text-primary">
                 Book a compliance demo
               </button>
-              <Link to="/methodology" className="text-foreground/55 underline underline-offset-4 hover:text-accent">How we score it</Link>
+              <Link to="/methodology" className="text-foreground/55 underline underline-offset-4 hover:text-primary">How we score it</Link>
             </div>
           </div>
           <div className="mx-auto w-full max-w-md lg:max-w-none">
@@ -172,7 +172,7 @@ const Landing = () => {
         <div className="max-w-6xl mx-auto px-4">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <div className="flex items-center space-x-3 mb-6 md:mb-0">
-              <Shield className="w-6 h-6 text-accent animate-pulse-slow" />
+              <Shield className="w-6 h-6 text-primary animate-pulse-slow" />
               <span className="text-xl font-bold">Rìan</span>
             </div>
 
@@ -310,10 +310,10 @@ const Landing = () => {
             </div>
 
             <div className="flex items-center space-x-4">
-              <a href="#" className="text-muted-foreground hover:text-accent transition-colors hover-scale">
+              <a href="#" className="text-muted-foreground hover:text-primary transition-colors hover-scale">
                 <Twitter className="w-5 h-5" />
               </a>
-              <a href="#" className="text-muted-foreground hover:text-accent transition-colors hover-scale">
+              <a href="#" className="text-muted-foreground hover:text-primary transition-colors hover-scale">
                 <Linkedin className="w-5 h-5" />
               </a>
             </div>

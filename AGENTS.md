@@ -3,6 +3,6 @@
 - Use the shared RiskScoreDisclosure link beside wallet risk scores, pointing to the public methodology disclosure, so attribution stays consistent across views.
 - Public pages read sanctions hits, shared health reports and the recent-checks ticker through the reference-lookup edge function; those tables have no anonymous read access, so no one can list them whole.
 - Landing previews of traces and narratives are labelled illustrations, and the hero report preview shows a masked address with no visible caption (owner's choice); any figure shown as fact comes from the reference-lookup function, and the hero search opens the real Safe Check, so the page never invents findings.
-- Keep landing-page styling scoped to its wrapper and decorative route graphics separate from data, so visual updates cannot affect authenticated screens or imply wallet findings.
-- ThemeContext owns the application theme, including public pages and notifications; retain saved choices and default new sessions to dark for consistent navigation.
+- Keep landing-page styling scoped to its wrapper and decorative graphics separate from data, so visual updates cannot affect authenticated screens or imply wallet findings.
+- ThemeContext owns the application theme, including public pages and notifications; new sessions start in the owner's chosen default look and only a choice made with the switch is stored, so a default change reaches everyone who never chose.
 - Map legacy palette utilities through the shared semantic compatibility stylesheet; keep future UI and chart colours token-based to avoid changing behavior while harmonizing existing screens.

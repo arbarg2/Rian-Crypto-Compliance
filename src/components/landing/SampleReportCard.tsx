@@ -57,11 +57,11 @@ export default function SampleReportCard() {
       </ul>
 
       <svg viewBox="0 0 320 56" className="mt-4 w-full" aria-hidden="true">
-        <line x1="34" y1="28" x2="118" y2="28" className="landing-flow" stroke="hsl(var(--accent))" />
+        <line x1="34" y1="28" x2="118" y2="28" className="landing-flow" stroke="hsl(var(--primary))" />
         <line x1="130" y1="28" x2="214" y2="28" className="landing-flow" stroke="hsl(var(--risk-medium))" />
         <line x1="226" y1="28" x2="286" y2="28" className="landing-flow" stroke="hsl(var(--risk-critical))" />
         {[
-          { x: 28, c: '--accent' },
+          { x: 28, c: '--primary' },
           { x: 124, c: '--risk-medium' },
           { x: 220, c: '--risk-medium' },
           { x: 292, c: '--risk-critical' },
