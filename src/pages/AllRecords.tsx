@@ -1,4 +1,6 @@
 
+import { AppHeader } from '@/components/layout/AppHeader';
+import { PageHeading } from '@/components/layout/PageHeading';
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -11,34 +13,9 @@ const AllRecords = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="border-b border-border bg-background/80 backdrop-blur-sm">
-        <div className="max-w-7xl mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center">
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => navigate('/dashboard')}
-                className="mr-4"
-              >
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Back
-              </Button>
-              <Database className="w-6 h-6 mr-3 text-primary" />
-              <div>
-                <h1 className="text-xl font-bold text-foreground">
-                  All Records
-                </h1>
-                <p className="text-sm text-muted-foreground">
-                  Complete investigation history
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </header>
+    <div className="min-h-screen app-backdrop">
+      <AppHeader />
+      <PageHeading icon={Database} eyebrow="History" title="All records" description="Complete investigation history" />
 
       <div className="max-w-7xl mx-auto px-4 py-8">
         {/* Charts Panel */}

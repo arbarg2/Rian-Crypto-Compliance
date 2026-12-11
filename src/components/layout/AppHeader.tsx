@@ -15,6 +15,12 @@ const navItems = [
   { label: 'API', to: '/api-docs' },
 ];
 
+const navClass = ({ isActive }: { isActive: boolean }) =>
+  cn(
+    'shrink-0 px-3 py-1.5 rounded-md text-sm font-medium transition-colors',
+    isActive ? 'fx-nav-active' : 'text-muted-foreground hover:text-foreground hover:bg-secondary/60',
+  );
+
 interface AppHeaderProps {
   /** Optional slot rendered to the left of alerts/user (page actions) */
   actions?: React.ReactNode;
@@ -26,37 +32,28 @@ interface AppHeaderProps {
 
 export function AppHeader({ actions, leading, subtitle }: AppHeaderProps) {
   return (
-    <header className="border-b border-border/50 bg-background/80 backdrop-blur-xl sticky top-0 z-50">
+    <header className="fx-header border-b border-border/50 bg-background/75 backdrop-blur-xl sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 py-3">
         <div className="flex items-center gap-4">
           {leading}
 
           <NavLink to="/dashboard" className="flex items-center gap-2.5 shrink-0">
-            <Shield className="w-6 h-6 text-primary" />
+            <span className="fx-icon-tile !w-9 !h-9 !rounded-lg">
+              <Shield className="w-5 h-5 text-primary" />
+            </span>
             <div className="leading-tight">
-              <span className="text-base font-bold tracking-tight block">
+              <span className="font-display text-base font-bold tracking-tight block">
                 <span className="text-aurora">Rìan</span> Intelligence
               </span>
-              <span className="block text-[10px] text-muted-foreground uppercase tracking-widest">
+              <span className="block font-mono text-[9px] text-muted-foreground uppercase tracking-[0.2em]">
                 {subtitle ?? 'Digital Asset Risk Intelligence'}
               </span>
             </div>
           </NavLink>
 
-          <nav className="hidden md:flex items-center gap-1 ml-2">
+          <nav className="hidden md:flex items-center gap-1 ml-2" aria-label="Main">
             {navItems.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className={({ isActive }) =>
-                  cn(
-                    'px-3 py-1.5 rounded-md text-sm font-medium transition-colors',
-                    isActive
-                      ? 'bg-secondary text-secondary-foreground'
-                      : 'text-muted-foreground hover:text-foreground hover:bg-secondary/60',
-                  )
-                }
-              >
+              <NavLink key={item.to} to={item.to} className={navClass}>
                 {item.label}
               </NavLink>
             ))}
@@ -68,6 +65,15 @@ export function AppHeader({ actions, leading, subtitle }: AppHeaderProps) {
             <UserDropdown />
           </div>
         </div>
+
+        {/* Small screens: the same links in a swipeable row */}
+        <nav className="md:hidden fx-no-scrollbar -mx-4 mt-3 flex gap-1 overflow-x-auto px-4" aria-label="Main">
+          {navItems.map((item) => (
+            <NavLink key={item.to} to={item.to} className={navClass}>
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
       </div>
     </header>
   );

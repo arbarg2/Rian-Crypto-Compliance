@@ -48,7 +48,7 @@ const sections = [
 
 export default function Methodology() {
   return (
-    <div className="min-h-screen bg-background bg-mesh">
+    <div className="min-h-screen app-backdrop">
       <Seo
         title="Methodology — How Rìan Scores Wallet Risk"
         description="The data sources, scoring rules, coverage and known limits behind every Rìan wallet risk verdict."

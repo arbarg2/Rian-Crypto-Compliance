@@ -204,7 +204,7 @@ const Index = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="min-h-screen app-backdrop flex items-center justify-center">
         <div className="relative w-14 h-14">
           <div className="absolute inset-0 rounded-full border-2 border-primary/20" />
           <div className="absolute inset-0 rounded-full border-2 border-primary border-t-transparent animate-spin" />
@@ -221,7 +221,7 @@ const Index = () => {
   if (recordId) {
     if (isLoadingWalletData) {
       return (
-        <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="min-h-screen app-backdrop flex items-center justify-center">
           <div className="text-center">
             <div className="relative w-14 h-14 mx-auto mb-4">
               <div className="absolute inset-0 rounded-full border-2 border-primary/20" />
@@ -236,7 +236,7 @@ const Index = () => {
 
     if (recordNotFound || !walletData) {
       return (
-        <div className="min-h-screen bg-background flex items-center justify-center px-4">
+        <div className="min-h-screen app-backdrop flex items-center justify-center px-4">
           <Card className="max-w-md p-8 text-center bg-card/60 backdrop-blur-xl border-border/50">
             <h2 className="text-xl font-semibold mb-2">
               {isDemo ? 'Demo Record Not Found' : 'Record Not Found'}
@@ -272,9 +272,7 @@ const Index = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background relative overflow-hidden">
-      {/* Subtle ambient wash — keeps working screens data-first */}
-      <div className="absolute inset-0 bg-mesh opacity-[0.15] pointer-events-none" />
+    <div className="min-h-screen app-backdrop relative overflow-hidden">
 
       <div className="relative">
         <AppHeader />
@@ -294,7 +292,7 @@ const Index = () => {
                 Live
               </span>
             </div>
-            <Card className="bg-card/80 backdrop-blur-xl border-border/60 shadow-lg">
+            <Card className="fx-panel bg-card/80 backdrop-blur-xl">
               <CardHeader className="pb-3">
                 <CardTitle className="flex items-center gap-2 text-base font-semibold">
                   <Shield className="w-4 h-4 text-primary" />

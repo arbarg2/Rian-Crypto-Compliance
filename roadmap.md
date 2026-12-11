@@ -36,3 +36,10 @@
 
 - [x] Numbered scrolling chapters with one big real figure and a visual each, in the soft blue-lavender look, no intro screen.
 - [x] Verify desktop, the 730px view, mobile, dark, and existing actions.
+
+# App-wide futuristic look
+
+- [x] Shared header with section links on every signed-in page, including small screens.
+- [x] Shared backdrop, display headings, card edges, key-panel brackets and table styling across the app.
+- [x] Verify signed-in pages in light and dark at desktop and the 730px view.
+- [ ] Merge Cases into Compliance, link the graph with the agent trace, add a watchlist page (waiting on the owner's pick).

@@ -6,3 +6,4 @@
 - Keep landing-page styling scoped to its wrapper and decorative graphics separate from data, so visual updates cannot affect authenticated screens or imply wallet findings.
 - ThemeContext owns the application theme, including public pages and notifications; new sessions start in the owner's chosen default look and only a choice made with the switch is stored, so a default change reaches everyone who never chose.
 - Map legacy palette utilities through the shared semantic compatibility stylesheet; keep future UI and chart colours token-based to avoid changing behavior while harmonizing existing screens.
+- Signed-in pages render the shared AppHeader and PageHeading inside an `app-backdrop` wrapper, and take their futuristic look from the `fx-*` classes in src/index.css (Card carries `fx-card`), so one stylesheet change restyles every page.

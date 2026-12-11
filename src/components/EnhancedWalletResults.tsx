@@ -223,7 +223,7 @@ const EnhancedWalletResults = ({
   const tabPanel = 'mt-6 space-y-6 data-[state=inactive]:hidden animate-fade-in';
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen app-backdrop">
       {/* Header */}
       <AppHeader
         subtitle={isCase ? 'Case Investigation Report' : 'Wallet Intelligence Report'}

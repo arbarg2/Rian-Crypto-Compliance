@@ -406,3 +406,141 @@
   0%, 100% { box-shadow: 0 0 16px hsl(var(--primary) / 0.15); }
   50% { box-shadow: 0 0 28px hsl(var(--primary) / 0.28), 0 0 44px hsl(var(--neon-violet) / 0.14); }
 }
+
+/* ============= App-wide futuristic layer (shared with the landing look) ============= */
+@layer base {
+  h1, h2, h3, .font-display {
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  /* Page backdrop: soft aurora wash plus a fine grid fading out from the top */
+  .app-backdrop {
+    position: relative;
+    isolation: isolate;
+    background-color: hsl(var(--background));
+  }
+  .app-backdrop::before,
+  .app-backdrop::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .app-backdrop::before {
+    background-image:
+      radial-gradient(55% 45% at 10% 0%, hsl(var(--primary) / 0.12), transparent 70%),
+      radial-gradient(45% 40% at 95% 6%, hsl(var(--neon-violet) / 0.11), transparent 70%),
+      radial-gradient(50% 40% at 50% 110%, hsl(var(--accent) / 0.08), transparent 70%);
+  }
+  .app-backdrop::after {
+    background-image:
+      linear-gradient(hsl(var(--primary) / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--primary) / 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 90% 65% at 50% 0%, black, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 65% at 50% 0%, black, transparent 78%);
+  }
+
+  /* KPI and score figures use the display face with steady digit widths */
+  .app-backdrop :is(.text-2xl, .text-3xl, .text-4xl, .text-5xl):is(.font-bold, .font-semibold) {
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Every card: soft lift and a thin light along the top edge */
+  .fx-card {
+    position: relative;
+    box-shadow: 0 1px 0 hsl(var(--card) / 0.7) inset, 0 20px 44px -30px hsl(var(--primary) / 0.32);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .fx-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 14%;
+    right: 14%;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.55), hsl(var(--neon-violet) / 0.5), transparent);
+  }
+  .fx-card:hover { border-color: hsl(var(--primary) / 0.3); }
+
+  /* Key panels: blue-to-lavender edge and corner brackets */
+  .fx-panel { border-color: transparent; }
+  .fx-panel::before {
+    inset: 0;
+    left: 0;
+    right: 0;
+    height: auto;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, hsl(var(--primary) / 0.6), hsl(var(--neon-violet) / 0.5) 45%, hsl(var(--border)) 80%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  .fx-panel::after {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    pointer-events: none;
+    --b: hsl(var(--primary) / 0.6);
+    background:
+      linear-gradient(var(--b), var(--b)) top left / 14px 1.5px,
+      linear-gradient(var(--b), var(--b)) top left / 1.5px 14px,
+      linear-gradient(var(--b), var(--b)) bottom right / 14px 1.5px,
+      linear-gradient(var(--b), var(--b)) bottom right / 1.5px 14px;
+    background-repeat: no-repeat;
+  }
+
+  .fx-icon-tile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.75rem;
+    border: 1px solid hsl(var(--primary) / 0.25);
+    background: linear-gradient(140deg, hsl(var(--primary) / 0.14), hsl(var(--neon-violet) / 0.12));
+    box-shadow: 0 10px 24px -14px hsl(var(--primary) / 0.6);
+  }
+  .fx-rule {
+    height: 1px;
+    background: linear-gradient(90deg, hsl(var(--primary) / 0.5), hsl(var(--neon-violet) / 0.35) 35%, transparent 80%);
+  }
+  .fx-header::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -1px 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.5), hsl(var(--neon-violet) / 0.45), transparent);
+  }
+  .fx-nav-active {
+    color: hsl(var(--primary));
+    background: hsl(var(--primary) / 0.1);
+    box-shadow: inset 0 -2px 0 hsl(var(--primary) / 0.7);
+  }
+  .fx-no-scrollbar { scrollbar-width: none; }
+  .fx-no-scrollbar::-webkit-scrollbar { display: none; }
+
+  /* Tables: quiet technical column labels and a soft row highlight */
+  .app-backdrop thead th {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+  }
+  .app-backdrop tbody tr { transition: background-color 0.2s ease, box-shadow 0.2s ease; }
+  .app-backdrop tbody tr:hover {
+    background-color: hsl(var(--primary) / 0.05);
+    box-shadow: inset 2px 0 0 hsl(var(--primary) / 0.6);
+  }
+  .app-backdrop [role='tab'][data-state='active'] {
+    box-shadow: inset 0 -2px 0 hsl(var(--primary) / 0.7);
+  }
+}

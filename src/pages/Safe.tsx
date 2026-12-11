@@ -492,7 +492,7 @@ export default function Safe() {
   };
 
   return (
-    <div className="min-h-screen bg-background relative overflow-hidden">
+    <div className="min-h-screen app-backdrop relative overflow-hidden">
       <Seo title="Safe Check — Is This Wallet Safe to Send To?" description="Paste any BTC, ETH or Solana address and get a plain-English safety verdict before you transact. Free instant scam and sanctions check." path="/safe" />
       {/* Aurora background */}
       <div className="absolute inset-0 bg-mesh opacity-60 pointer-events-none" />
@@ -569,7 +569,7 @@ export function SafeCheckPage() {
     return <Safe />;
   }
   return (
-    <div className="min-h-screen bg-background relative overflow-hidden">
+    <div className="min-h-screen app-backdrop relative overflow-hidden">
       <div className="absolute inset-0 bg-mesh opacity-40 pointer-events-none" />
       <div className="relative">
         <SafeHeader />

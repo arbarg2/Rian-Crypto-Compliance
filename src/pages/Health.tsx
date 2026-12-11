@@ -107,7 +107,7 @@ export default function Health() {
   };
 
   return (
-    <div className="min-h-screen bg-background bg-mesh relative overflow-hidden">
+    <div className="min-h-screen app-backdrop relative overflow-hidden">
       <Seo
         title="Wallet Health Check — Scan Your Own Wallet"
         description="Scan your wallet's counterparty history for OFAC sanctions exposure, known scam and drainer addresses, mixers and risky token approvals."

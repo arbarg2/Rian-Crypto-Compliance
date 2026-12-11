@@ -1,3 +1,5 @@
+import { PageHeading } from '@/components/layout/PageHeading';
+import { ShieldCheck } from 'lucide-react';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
@@ -90,13 +92,10 @@ export default function ComplianceDashboard() {
     setRecords((rs) => rs.map((r) => (r.id === id ? { ...r, ...p } : r)));
 
   return (
-    <div className="min-h-screen bg-background">
-      <AppHeader subtitle="Compliance dashboard" />
-      <main className="container mx-auto px-4 py-6 space-y-6">
-        <div>
-          <h1 className="text-2xl font-semibold text-foreground">Compliance dashboard</h1>
-          <p className="text-sm text-muted-foreground">Flag wallets, review the agent trace and OFAC evidence, and move cases through review.</p>
-        </div>
+    <div className="min-h-screen app-backdrop">
+      <AppHeader />
+      <PageHeading icon={ShieldCheck} eyebrow="Workflow" title="Compliance dashboard" description="Flag wallets, review the agent trace and OFAC evidence, and move cases through review." />
+      <main className="max-w-7xl mx-auto px-4 py-6 space-y-6">
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           {[

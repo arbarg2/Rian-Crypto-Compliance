@@ -40,7 +40,7 @@ const sections = [
 
 export default function SecurityPolicy() {
   return (
-    <div className="min-h-screen bg-background bg-mesh">
+    <div className="min-h-screen app-backdrop">
       <Seo
         title="Security & Responsible Disclosure — Rìan"
         description="How Rìan handles your data, enforces access control, and how to report a security vulnerability."

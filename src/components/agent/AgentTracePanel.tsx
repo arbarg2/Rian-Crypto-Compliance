@@ -151,7 +151,7 @@ const AgentTracePanel: React.FC<Props> = ({ address, network, recordId, workspac
   const running = trace && !['complete', 'failed'].includes(trace.status);
 
   return (
-    <Card className="p-6 bg-card/60 backdrop-blur-xl border-border/50">
+    <Card className="fx-panel p-6 bg-card/60 backdrop-blur-xl">
       <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
         <div className="flex items-start gap-3">
           <div className="p-2 rounded-lg bg-primary/10 border border-primary/20">

@@ -56,7 +56,7 @@ const sections = [
 
 export default function Terms() {
   return (
-    <div className="min-h-screen bg-background bg-mesh">
+    <div className="min-h-screen app-backdrop">
       <Seo
         title="Terms of Service — Rìan"
         description="The terms that govern use of Rìan's blockchain address screening and risk intelligence service."

@@ -34,7 +34,7 @@ export default function HealthReportPage() {
   }, [id]);
 
   return (
-    <div className="min-h-screen bg-background bg-mesh relative overflow-hidden">
+    <div className="min-h-screen app-backdrop relative overflow-hidden">
       <Seo
         title={
           report
