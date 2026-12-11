@@ -19,3 +19,8 @@
 - [x] Unify shared colours, legacy surfaces, charts and notifications.
 - [x] Apply the shared theme on every page while retaining the theme switch.
 - [x] Verify public pages, signed-in screens and wallet results.
+
+# Light and dark support
+
+- [x] Improve light-mode accent and risk-label contrast without changing dark mode.
+- [x] Verify theme switching, persistence, public pages and populated signed-in screens in both modes.
