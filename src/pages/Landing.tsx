@@ -77,7 +77,7 @@ const Landing = () => {
 
 
   return (
-    <div className="dark rian-landing min-h-screen bg-background text-foreground">
+    <div className="rian-landing min-h-screen bg-background text-foreground">
       <Seo title="Rìan — Blockchain Intelligence & Compliance" description="Screen any crypto wallet in seconds: risk scoring, OFAC sanctions screening and transaction tracing for compliance teams and everyday users." path="/" />
       {/* Header */}
       <header className="border-b border-border/50 bg-background/70 backdrop-blur-xl sticky top-0 z-50">

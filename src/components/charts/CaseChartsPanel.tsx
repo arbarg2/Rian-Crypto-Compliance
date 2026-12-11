@@ -17,7 +17,7 @@ interface StatusDistribution {
   count: number;
 }
 
-const COLORS = ['#10b981', '#f59e0b', '#ef4444', '#3b82f6'];
+const COLORS = ['hsl(var(--risk-low))', 'hsl(var(--risk-medium))', 'hsl(var(--risk-critical))', 'hsl(var(--primary))'];
 
 export function CaseChartsPanel() {
   const [isVisible, setIsVisible] = useState(true);
@@ -135,7 +135,7 @@ export function CaseChartsPanel() {
                     <XAxis dataKey="day" />
                     <YAxis />
                     <Tooltip />
-                    <Bar dataKey="count" fill="#3b82f6" />
+                    <Bar dataKey="count" fill="hsl(var(--primary))" />
                   </BarChart>
                 </ResponsiveContainer>
               ) : (
@@ -161,7 +161,7 @@ export function CaseChartsPanel() {
                       labelLine={false}
                       label={({ status, percent }) => `${status} ${(percent * 100).toFixed(0)}%`}
                       outerRadius={60}
-                      fill="#8884d8"
+                      fill="hsl(var(--primary))"
                       dataKey="count"
                     >
                       {statusData.map((entry, index) => (

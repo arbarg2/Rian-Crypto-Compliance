@@ -17,7 +17,7 @@ interface RiskDistribution {
   count: number;
 }
 
-const COLORS = ['#ef4444', '#f59e0b', '#10b981', '#3b82f6'];
+const COLORS = ['hsl(var(--risk-critical))', 'hsl(var(--risk-medium))', 'hsl(var(--risk-low))', 'hsl(var(--primary))'];
 
 export function RecordChartsPanel() {
   const [isVisible, setIsVisible] = useState(true);
@@ -142,7 +142,7 @@ export function RecordChartsPanel() {
                     <XAxis dataKey="day" />
                     <YAxis />
                     <Tooltip />
-                    <Line type="monotone" dataKey="count" stroke="#3b82f6" strokeWidth={2} />
+                    <Line type="monotone" dataKey="count" stroke="hsl(var(--primary))" strokeWidth={2} />
                   </LineChart>
                 </ResponsiveContainer>
               ) : (
@@ -168,7 +168,7 @@ export function RecordChartsPanel() {
                       labelLine={false}
                       label={({ risk_level, percent }) => `${risk_level} ${(percent * 100).toFixed(0)}%`}
                       outerRadius={60}
-                      fill="#8884d8"
+                      fill="hsl(var(--primary))"
                       dataKey="count"
                     >
                       {riskData.map((entry, index) => (

@@ -1,0 +1,348 @@
+/* Legacy utility compatibility: property-aware mappings to shared theme roles.
+   Presentation only: preserves component structure, conditionals and interactions.
+   Future components should use semantic utilities directly. */
+[class~="bg-black/50"][class~="bg-black/50"][class~="bg-black/50"] { background-color: hsl(var(--background) / 0.5); }
+
+[class~="bg-black/80"][class~="bg-black/80"][class~="bg-black/80"],
+[class~="dark:bg-slate-900/80"][class~="dark:bg-slate-900/80"][class~="dark:bg-slate-900/80"] { background-color: hsl(var(--background) / 0.8); }
+
+[class~="bg-blue-100"][class~="bg-blue-100"][class~="bg-blue-100"],
+[class~="bg-blue-200"][class~="bg-blue-200"][class~="bg-blue-200"],
+[class~="bg-blue-50"][class~="bg-blue-50"][class~="bg-blue-50"],
+[class~="bg-pink-400"][class~="bg-pink-400"][class~="bg-pink-400"],
+[class~="bg-purple-100"][class~="bg-purple-100"][class~="bg-purple-100"],
+[class~="bg-purple-400"][class~="bg-purple-400"][class~="bg-purple-400"],
+[class~="bg-purple-50"][class~="bg-purple-50"][class~="bg-purple-50"],
+[class~="dark:hover:bg-purple-900/10"][class~="dark:hover:bg-purple-900/10"][class~="dark:hover:bg-purple-900/10"]:hover,
+[class~="hover:bg-blue-100"][class~="hover:bg-blue-100"][class~="hover:bg-blue-100"]:hover { background-color: hsl(var(--primary) / 0.1); }
+
+[class~="bg-blue-50/30"][class~="bg-blue-50/30"][class~="bg-blue-50/30"] { background-color: hsl(var(--primary) / 0.03); }
+
+[class~="bg-blue-600"][class~="bg-blue-600"][class~="bg-blue-600"],
+[class~="bg-indigo-600"][class~="bg-indigo-600"][class~="bg-indigo-600"],
+[class~="bg-purple-500"][class~="bg-purple-500"][class~="bg-purple-500"],
+[class~="bg-purple-600"][class~="bg-purple-600"][class~="bg-purple-600"],
+[class~="hover:bg-blue-700"][class~="hover:bg-blue-700"][class~="hover:bg-blue-700"]:hover,
+[class~="hover:bg-indigo-700"][class~="hover:bg-indigo-700"][class~="hover:bg-indigo-700"]:hover,
+[class~="hover:bg-purple-700"][class~="hover:bg-purple-700"][class~="hover:bg-purple-700"]:hover { background-color: hsl(var(--primary) / 1); }
+
+[class~="bg-gray-100"][class~="bg-gray-100"][class~="bg-gray-100"],
+[class~="bg-gray-200"][class~="bg-gray-200"][class~="bg-gray-200"],
+[class~="bg-gray-50"][class~="bg-gray-50"][class~="bg-gray-50"],
+[class~="bg-slate-100"][class~="bg-slate-100"][class~="bg-slate-100"],
+[class~="bg-slate-200"][class~="bg-slate-200"][class~="bg-slate-200"],
+[class~="bg-slate-300"][class~="bg-slate-300"][class~="bg-slate-300"],
+[class~="bg-slate-50"][class~="bg-slate-50"][class~="bg-slate-50"],
+[class~="dark:bg-slate-600"][class~="dark:bg-slate-600"][class~="dark:bg-slate-600"],
+[class~="hover:bg-gray-50"][class~="hover:bg-gray-50"][class~="hover:bg-gray-50"]:hover,
+[class~="hover:bg-slate-100"][class~="hover:bg-slate-100"][class~="hover:bg-slate-100"]:hover,
+[class~="hover:bg-slate-50"][class~="hover:bg-slate-50"][class~="hover:bg-slate-50"]:hover { background-color: hsl(var(--secondary) / 1); }
+
+[class~="bg-green-100"][class~="bg-green-100"][class~="bg-green-100"],
+[class~="bg-green-50"][class~="bg-green-50"][class~="bg-green-50"] { background-color: hsl(var(--risk-low) / 0.1); }
+
+[class~="bg-green-500"][class~="bg-green-500"][class~="bg-green-500"] { background-color: hsl(var(--risk-low) / 1); }
+
+[class~="bg-orange-100"][class~="bg-orange-100"][class~="bg-orange-100"],
+[class~="bg-orange-50"][class~="bg-orange-50"][class~="bg-orange-50"],
+[class~="hover:bg-orange-50"][class~="hover:bg-orange-50"][class~="hover:bg-orange-50"]:hover { background-color: hsl(var(--risk-high) / 0.1); }
+
+[class~="bg-red-100"][class~="bg-red-100"][class~="bg-red-100"],
+[class~="bg-red-200"][class~="bg-red-200"][class~="bg-red-200"],
+[class~="bg-red-50"][class~="bg-red-50"][class~="bg-red-50"] { background-color: hsl(var(--risk-critical) / 0.1); }
+
+[class~="bg-red-500"][class~="bg-red-500"][class~="bg-red-500"] { background-color: hsl(var(--risk-critical) / 1); }
+
+[class~="bg-slate-50/50"][class~="bg-slate-50/50"][class~="bg-slate-50/50"],
+[class~="hover:bg-slate-100/50"][class~="hover:bg-slate-100/50"][class~="hover:bg-slate-100/50"]:hover { background-color: hsl(var(--secondary) / 0.5); }
+
+[class~="bg-slate-50/80"][class~="bg-slate-50/80"][class~="bg-slate-50/80"],
+[class~="hover:bg-slate-100/80"][class~="hover:bg-slate-100/80"][class~="hover:bg-slate-100/80"]:hover { background-color: hsl(var(--secondary) / 0.8); }
+
+[class~="bg-white"][class~="bg-white"][class~="bg-white"],
+[class~="dark:bg-slate-700"][class~="dark:bg-slate-700"][class~="dark:bg-slate-700"],
+[class~="dark:bg-slate-800"][class~="dark:bg-slate-800"][class~="dark:bg-slate-800"],
+[class~="dark:hover:bg-slate-800"][class~="dark:hover:bg-slate-800"][class~="dark:hover:bg-slate-800"]:hover { background-color: hsl(var(--card) / 1); }
+
+[class~="bg-white/15"][class~="bg-white/15"][class~="bg-white/15"],
+[class~="hover:bg-white/15"][class~="hover:bg-white/15"][class~="hover:bg-white/15"]:hover { background-color: hsl(var(--card) / 0.15); }
+
+[class~="bg-white/40"][class~="bg-white/40"][class~="bg-white/40"],
+[class~="dark:bg-slate-800/40"][class~="dark:bg-slate-800/40"][class~="dark:bg-slate-800/40"] { background-color: hsl(var(--card) / 0.4); }
+
+[class~="bg-white/60"][class~="bg-white/60"][class~="bg-white/60"],
+[class~="dark:bg-slate-800/60"][class~="dark:bg-slate-800/60"][class~="dark:bg-slate-800/60"] { background-color: hsl(var(--card) / 0.6); }
+
+[class~="bg-white/70"][class~="bg-white/70"][class~="bg-white/70"] { background-color: hsl(var(--card) / 0.7); }
+
+[class~="bg-white/80"][class~="bg-white/80"][class~="bg-white/80"],
+[class~="dark:bg-slate-800/80"][class~="dark:bg-slate-800/80"][class~="dark:bg-slate-800/80"] { background-color: hsl(var(--card) / 0.8); }
+
+[class~="bg-white/90"][class~="bg-white/90"][class~="bg-white/90"],
+[class~="dark:bg-slate-800/90"][class~="dark:bg-slate-800/90"][class~="dark:bg-slate-800/90"] { background-color: hsl(var(--card) / 0.9); }
+
+[class~="bg-white/95"][class~="bg-white/95"][class~="bg-white/95"] { background-color: hsl(var(--card) / 0.95); }
+
+[class~="bg-yellow-100"][class~="bg-yellow-100"][class~="bg-yellow-100"],
+[class~="bg-yellow-400"][class~="bg-yellow-400"][class~="bg-yellow-400"],
+[class~="bg-yellow-50"][class~="bg-yellow-50"][class~="bg-yellow-50"] { background-color: hsl(var(--risk-medium) / 0.1); }
+
+[class~="border-blue-100"][class~="border-blue-100"][class~="border-blue-100"],
+[class~="border-blue-200"][class~="border-blue-200"][class~="border-blue-200"],
+[class~="border-blue-300"][class~="border-blue-300"][class~="border-blue-300"],
+[class~="border-blue-400"][class~="border-blue-400"][class~="border-blue-400"],
+[class~="border-blue-600"][class~="border-blue-600"][class~="border-blue-600"],
+[class~="border-indigo-200"][class~="border-indigo-200"][class~="border-indigo-200"],
+[class~="border-purple-200"][class~="border-purple-200"][class~="border-purple-200"],
+[class~="border-purple-300"][class~="border-purple-300"][class~="border-purple-300"],
+[class~="dark:border-indigo-800"][class~="dark:border-indigo-800"][class~="dark:border-indigo-800"],
+[class~="dark:border-purple-600"][class~="dark:border-purple-600"][class~="dark:border-purple-600"],
+[class~="dark:border-purple-700"][class~="dark:border-purple-700"][class~="dark:border-purple-700"],
+[class~="dark:border-purple-800"][class~="dark:border-purple-800"][class~="dark:border-purple-800"] { border-color: hsl(var(--primary) / 0.3); }
+
+[class~="border-gray-200"][class~="border-gray-200"][class~="border-gray-200"],
+[class~="border-gray-300"][class~="border-gray-300"][class~="border-gray-300"],
+[class~="border-slate-100"][class~="border-slate-100"][class~="border-slate-100"],
+[class~="border-slate-200"][class~="border-slate-200"][class~="border-slate-200"],
+[class~="border-slate-300"][class~="border-slate-300"][class~="border-slate-300"],
+[class~="border-white"][class~="border-white"][class~="border-white"],
+[class~="dark:border-slate-600"][class~="dark:border-slate-600"][class~="dark:border-slate-600"],
+[class~="dark:border-slate-700"][class~="dark:border-slate-700"][class~="dark:border-slate-700"],
+[class~="dark:divide-slate-700"][class~="dark:divide-slate-700"][class~="dark:divide-slate-700"] > :not([hidden]) ~ :not([hidden]),
+[class~="divide-slate-200"][class~="divide-slate-200"][class~="divide-slate-200"] > :not([hidden]) ~ :not([hidden]),
+[class~="hover:border-slate-200"][class~="hover:border-slate-200"][class~="hover:border-slate-200"]:hover,
+[class~="hover:border-slate-400"][class~="hover:border-slate-400"][class~="hover:border-slate-400"]:hover { border-color: hsl(var(--border) / 1); }
+
+[class~="border-green-200"][class~="border-green-200"][class~="border-green-200"],
+[class~="border-green-300"][class~="border-green-300"][class~="border-green-300"],
+[class~="border-green-400"][class~="border-green-400"][class~="border-green-400"] { border-color: hsl(var(--risk-low) / 0.3); }
+
+[class~="border-orange-200"][class~="border-orange-200"][class~="border-orange-200"] { border-color: hsl(var(--risk-high) / 0.3); }
+
+[class~="border-red-200"][class~="border-red-200"][class~="border-red-200"],
+[class~="border-red-300"][class~="border-red-300"][class~="border-red-300"] { border-color: hsl(var(--risk-critical) / 0.3); }
+
+[class~="border-slate-200/50"][class~="border-slate-200/50"][class~="border-slate-200/50"] { border-color: hsl(var(--border) / 0.5); }
+
+[class~="border-white/20"][class~="border-white/20"][class~="border-white/20"] { border-color: hsl(var(--border) / 0.2); }
+
+[class~="border-yellow-200"][class~="border-yellow-200"][class~="border-yellow-200"] { border-color: hsl(var(--risk-medium) / 0.3); }
+
+[class~="dark:bg-blue-900/20"][class~="dark:bg-blue-900/20"][class~="dark:bg-blue-900/20"] { background-color: hsl(var(--primary) / 0.2); }
+
+[class~="dark:bg-green-900/20"][class~="dark:bg-green-900/20"][class~="dark:bg-green-900/20"] { background-color: hsl(var(--risk-low) / 0.2); }
+
+[class~="dark:bg-purple-900/30"][class~="dark:bg-purple-900/30"][class~="dark:bg-purple-900/30"] { background-color: hsl(var(--primary) / 0.3); }
+
+[class~="dark:bg-red-900/20"][class~="dark:bg-red-900/20"][class~="dark:bg-red-900/20"] { background-color: hsl(var(--risk-critical) / 0.2); }
+
+[class~="dark:bg-slate-900/90"][class~="dark:bg-slate-900/90"][class~="dark:bg-slate-900/90"] { background-color: hsl(var(--background) / 0.9); }
+
+[class~="dark:from-indigo-950"][class~="dark:from-indigo-950"][class~="dark:from-indigo-950"],
+[class~="dark:from-purple-950"][class~="dark:from-purple-950"][class~="dark:from-purple-950"],
+[class~="from-blue-500"][class~="from-blue-500"][class~="from-blue-500"],
+[class~="from-blue-600"][class~="from-blue-600"][class~="from-blue-600"],
+[class~="from-purple-500"][class~="from-purple-500"][class~="from-purple-500"],
+[class~="from-purple-600"][class~="from-purple-600"][class~="from-purple-600"],
+[class~="hover:from-blue-700"][class~="hover:from-blue-700"][class~="hover:from-blue-700"]:hover,
+[class~="hover:from-purple-700"][class~="hover:from-purple-700"][class~="hover:from-purple-700"]:hover { --tw-gradient-from: hsl(var(--primary) / 1) var(--tw-gradient-from-position); --tw-gradient-to: hsl(var(--primary) / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+
+[class~="dark:from-purple-900/20"][class~="dark:from-purple-900/20"][class~="dark:from-purple-900/20"],
+[class~="from-purple-500/20"][class~="from-purple-500/20"][class~="from-purple-500/20"] { --tw-gradient-from: hsl(var(--primary) / 0.2) var(--tw-gradient-from-position); --tw-gradient-to: hsl(var(--primary) / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+
+[class~="dark:from-slate-800"][class~="dark:from-slate-800"][class~="dark:from-slate-800"] { --tw-gradient-from: hsl(var(--card) / 1) var(--tw-gradient-from-position); --tw-gradient-to: hsl(var(--card) / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+
+[class~="dark:from-slate-900"][class~="dark:from-slate-900"][class~="dark:from-slate-900"] { --tw-gradient-from: hsl(var(--background) / 1) var(--tw-gradient-from-position); --tw-gradient-to: hsl(var(--background) / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+
+[class~="dark:hover:bg-slate-800/50"][class~="dark:hover:bg-slate-800/50"][class~="dark:hover:bg-slate-800/50"]:hover { background-color: hsl(var(--card) / 0.5); }
+
+[class~="dark:hover:text-blue-400"][class~="dark:hover:text-blue-400"][class~="dark:hover:text-blue-400"]:hover,
+[class~="dark:hover:text-purple-300"][class~="dark:hover:text-purple-300"][class~="dark:hover:text-purple-300"]:hover,
+[class~="dark:text-blue-300"][class~="dark:text-blue-300"][class~="dark:text-blue-300"],
+[class~="dark:text-blue-400"][class~="dark:text-blue-400"][class~="dark:text-blue-400"],
+[class~="dark:text-indigo-200"][class~="dark:text-indigo-200"][class~="dark:text-indigo-200"],
+[class~="dark:text-indigo-300"][class~="dark:text-indigo-300"][class~="dark:text-indigo-300"],
+[class~="dark:text-indigo-400"][class~="dark:text-indigo-400"][class~="dark:text-indigo-400"],
+[class~="dark:text-purple-100"][class~="dark:text-purple-100"][class~="dark:text-purple-100"],
+[class~="dark:text-purple-200"][class~="dark:text-purple-200"][class~="dark:text-purple-200"],
+[class~="dark:text-purple-300"][class~="dark:text-purple-300"][class~="dark:text-purple-300"],
+[class~="dark:text-purple-400"][class~="dark:text-purple-400"][class~="dark:text-purple-400"],
+.group:hover [class~="group-hover:text-blue-600"][class~="group-hover:text-blue-600"][class~="group-hover:text-blue-600"],
+[class~="hover:text-blue-600"][class~="hover:text-blue-600"][class~="hover:text-blue-600"]:hover,
+[class~="hover:text-blue-700"][class~="hover:text-blue-700"][class~="hover:text-blue-700"]:hover,
+[class~="hover:text-blue-800"][class~="hover:text-blue-800"][class~="hover:text-blue-800"]:hover,
+[class~="hover:text-purple-700"][class~="hover:text-purple-700"][class~="hover:text-purple-700"]:hover,
+[class~="text-blue-200"][class~="text-blue-200"][class~="text-blue-200"],
+[class~="text-blue-500"][class~="text-blue-500"][class~="text-blue-500"],
+[class~="text-blue-600"][class~="text-blue-600"][class~="text-blue-600"],
+[class~="text-blue-700"][class~="text-blue-700"][class~="text-blue-700"],
+[class~="text-blue-800"][class~="text-blue-800"][class~="text-blue-800"],
+[class~="text-blue-900"][class~="text-blue-900"][class~="text-blue-900"],
+[class~="text-indigo-600"][class~="text-indigo-600"][class~="text-indigo-600"],
+[class~="text-indigo-700"][class~="text-indigo-700"][class~="text-indigo-700"],
+[class~="text-indigo-800"][class~="text-indigo-800"][class~="text-indigo-800"],
+[class~="text-purple-500"][class~="text-purple-500"][class~="text-purple-500"],
+[class~="text-purple-600"][class~="text-purple-600"][class~="text-purple-600"],
+[class~="text-purple-700"][class~="text-purple-700"][class~="text-purple-700"],
+[class~="text-purple-800"][class~="text-purple-800"][class~="text-purple-800"],
+[class~="text-purple-900"][class~="text-purple-900"][class~="text-purple-900"] { color: hsl(var(--primary) / 1); }
+
+[class~="dark:text-green-300"][class~="dark:text-green-300"][class~="dark:text-green-300"],
+[class~="dark:text-green-400"][class~="dark:text-green-400"][class~="dark:text-green-400"],
+[class~="hover:text-green-800"][class~="hover:text-green-800"][class~="hover:text-green-800"]:hover,
+[class~="text-green-500"][class~="text-green-500"][class~="text-green-500"],
+[class~="text-green-600"][class~="text-green-600"][class~="text-green-600"],
+[class~="text-green-700"][class~="text-green-700"][class~="text-green-700"],
+[class~="text-green-800"][class~="text-green-800"][class~="text-green-800"] { color: hsl(var(--risk-low) / 1); }
+
+[class~="dark:text-red-300"][class~="dark:text-red-300"][class~="dark:text-red-300"],
+[class~="dark:text-red-400"][class~="dark:text-red-400"][class~="dark:text-red-400"],
+[class~="hover:text-red-50"][class~="hover:text-red-50"][class~="hover:text-red-50"]:hover,
+[class~="hover:text-red-600"][class~="hover:text-red-600"][class~="hover:text-red-600"]:hover,
+[class~="text-red-300"][class~="text-red-300"][class~="text-red-300"],
+[class~="text-red-500"][class~="text-red-500"][class~="text-red-500"],
+[class~="text-red-600"][class~="text-red-600"][class~="text-red-600"],
+[class~="text-red-700"][class~="text-red-700"][class~="text-red-700"],
+[class~="text-red-800"][class~="text-red-800"][class~="text-red-800"],
+[class~="text-red-900"][class~="text-red-900"][class~="text-red-900"] { color: hsl(var(--risk-critical) / 1); }
+
+[class~="dark:text-slate-100"][class~="dark:text-slate-100"][class~="dark:text-slate-100"],
+[class~="prose-headings:text-slate-800"][class~="prose-headings:text-slate-800"][class~="prose-headings:text-slate-800"],
+[class~="prose-li:text-slate-700"][class~="prose-li:text-slate-700"][class~="prose-li:text-slate-700"],
+[class~="prose-p:text-slate-700"][class~="prose-p:text-slate-700"][class~="prose-p:text-slate-700"],
+[class~="prose-strong:text-slate-900"][class~="prose-strong:text-slate-900"][class~="prose-strong:text-slate-900"],
+[class~="text-gray-700"][class~="text-gray-700"][class~="text-gray-700"],
+[class~="text-gray-800"][class~="text-gray-800"][class~="text-gray-800"],
+[class~="text-gray-900"][class~="text-gray-900"][class~="text-gray-900"],
+[class~="text-slate-700"][class~="text-slate-700"][class~="text-slate-700"],
+[class~="text-slate-800"][class~="text-slate-800"][class~="text-slate-800"],
+[class~="text-slate-900"][class~="text-slate-900"][class~="text-slate-900"],
+[class~="text-white"][class~="text-white"][class~="text-white"] { color: hsl(var(--foreground) / 1); }
+
+[class~="dark:text-slate-300"][class~="dark:text-slate-300"][class~="dark:text-slate-300"],
+[class~="dark:text-slate-400"][class~="dark:text-slate-400"][class~="dark:text-slate-400"],
+[class~="text-gray-400"][class~="text-gray-400"][class~="text-gray-400"],
+[class~="text-gray-500"][class~="text-gray-500"][class~="text-gray-500"],
+[class~="text-gray-600"][class~="text-gray-600"][class~="text-gray-600"],
+[class~="text-slate-400"][class~="text-slate-400"][class~="text-slate-400"],
+[class~="text-slate-500"][class~="text-slate-500"][class~="text-slate-500"],
+[class~="text-slate-600"][class~="text-slate-600"][class~="text-slate-600"] { color: hsl(var(--muted-foreground) / 1); }
+
+[class~="dark:to-indigo-900/20"][class~="dark:to-indigo-900/20"][class~="dark:to-indigo-900/20"] { --tw-gradient-to: hsl(var(--primary) / 0.2) var(--tw-gradient-to-position); }
+
+[class~="dark:to-indigo-950"][class~="dark:to-indigo-950"][class~="dark:to-indigo-950"],
+[class~="dark:to-purple-950"][class~="dark:to-purple-950"][class~="dark:to-purple-950"],
+[class~="hover:to-indigo-700"][class~="hover:to-indigo-700"][class~="hover:to-indigo-700"]:hover,
+[class~="to-indigo-600"][class~="to-indigo-600"][class~="to-indigo-600"],
+[class~="to-pink-600"][class~="to-pink-600"][class~="to-pink-600"],
+[class~="to-purple-600"][class~="to-purple-600"][class~="to-purple-600"] { --tw-gradient-to: hsl(var(--primary) / 1) var(--tw-gradient-to-position); }
+
+[class~="dark:to-slate-700"][class~="dark:to-slate-700"][class~="dark:to-slate-700"],
+[class~="dark:to-slate-800"][class~="dark:to-slate-800"][class~="dark:to-slate-800"] { --tw-gradient-to: hsl(var(--card) / 1) var(--tw-gradient-to-position); }
+
+[class~="dark:to-slate-900"][class~="dark:to-slate-900"][class~="dark:to-slate-900"] { --tw-gradient-to: hsl(var(--background) / 1) var(--tw-gradient-to-position); }
+
+[class~="dark:via-slate-800"][class~="dark:via-slate-800"][class~="dark:via-slate-800"] { --tw-gradient-to: hsl(var(--card) / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), hsl(var(--card) / 1) var(--tw-gradient-via-position), var(--tw-gradient-to); }
+
+[class~="focus:ring-red-400"][class~="focus:ring-red-400"][class~="focus:ring-red-400"]:focus { --tw-ring-color: hsl(var(--risk-critical) / 0.3); }
+
+[class~="from-blue-400/10"][class~="from-blue-400/10"][class~="from-blue-400/10"],
+[class~="from-indigo-400/10"][class~="from-indigo-400/10"][class~="from-indigo-400/10"] { --tw-gradient-from: hsl(var(--primary) / 0.01) var(--tw-gradient-from-position); --tw-gradient-to: hsl(var(--primary) / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+
+[class~="from-blue-500/0"][class~="from-blue-500/0"][class~="from-blue-500/0"] { --tw-gradient-from: hsl(var(--primary) / 0) var(--tw-gradient-from-position); --tw-gradient-to: hsl(var(--primary) / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+
+[class~="from-blue-500/10"][class~="from-blue-500/10"][class~="from-blue-500/10"],
+[class~="from-indigo-50"][class~="from-indigo-50"][class~="from-indigo-50"],
+[class~="from-purple-400"][class~="from-purple-400"][class~="from-purple-400"],
+[class~="from-purple-50"][class~="from-purple-50"][class~="from-purple-50"],
+[class~="from-purple-500/10"][class~="from-purple-500/10"][class~="from-purple-500/10"] { --tw-gradient-from: hsl(var(--primary) / 0.1) var(--tw-gradient-from-position); --tw-gradient-to: hsl(var(--primary) / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+
+[class~="from-gray-50"][class~="from-gray-50"][class~="from-gray-50"],
+[class~="from-gray-500"][class~="from-gray-500"][class~="from-gray-500"],
+[class~="from-slate-50"][class~="from-slate-50"][class~="from-slate-50"] { --tw-gradient-from: hsl(var(--secondary) / 1) var(--tw-gradient-from-position); --tw-gradient-to: hsl(var(--secondary) / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+
+[class~="from-green-50"][class~="from-green-50"][class~="from-green-50"],
+[class~="from-green-500/10"][class~="from-green-500/10"][class~="from-green-500/10"] { --tw-gradient-from: hsl(var(--risk-low) / 0.1) var(--tw-gradient-from-position); --tw-gradient-to: hsl(var(--risk-low) / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+
+[class~="from-green-500"][class~="from-green-500"][class~="from-green-500"] { --tw-gradient-from: hsl(var(--risk-low) / 1) var(--tw-gradient-from-position); --tw-gradient-to: hsl(var(--risk-low) / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+
+[class~="from-red-50"][class~="from-red-50"][class~="from-red-50"],
+[class~="from-red-500/10"][class~="from-red-500/10"][class~="from-red-500/10"] { --tw-gradient-from: hsl(var(--risk-critical) / 0.1) var(--tw-gradient-from-position); --tw-gradient-to: hsl(var(--risk-critical) / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+
+[class~="from-red-500"][class~="from-red-500"][class~="from-red-500"] { --tw-gradient-from: hsl(var(--risk-critical) / 1) var(--tw-gradient-from-position); --tw-gradient-to: hsl(var(--risk-critical) / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+
+[class~="from-yellow-50"][class~="from-yellow-50"][class~="from-yellow-50"] { --tw-gradient-from: hsl(var(--risk-medium) / 0.1) var(--tw-gradient-from-position); --tw-gradient-to: hsl(var(--risk-medium) / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+
+[class~="from-yellow-500"][class~="from-yellow-500"][class~="from-yellow-500"] { --tw-gradient-from: hsl(var(--risk-medium) / 1) var(--tw-gradient-from-position); --tw-gradient-to: hsl(var(--risk-medium) / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+
+[class~="hover:bg-blue-50/50"][class~="hover:bg-blue-50/50"][class~="hover:bg-blue-50/50"]:hover,
+[class~="hover:bg-purple-50/50"][class~="hover:bg-purple-50/50"][class~="hover:bg-purple-50/50"]:hover { background-color: hsl(var(--primary) / 0.05); }
+
+[class~="ring-white/30"][class~="ring-white/30"][class~="ring-white/30"] { --tw-ring-color: hsl(var(--border) / 0.3); }
+
+[class~="text-orange-600"][class~="text-orange-600"][class~="text-orange-600"],
+[class~="text-orange-700"][class~="text-orange-700"][class~="text-orange-700"],
+[class~="text-orange-800"][class~="text-orange-800"][class~="text-orange-800"] { color: hsl(var(--risk-high) / 1); }
+
+[class~="text-yellow-300"][class~="text-yellow-300"][class~="text-yellow-300"],
+[class~="text-yellow-400"][class~="text-yellow-400"][class~="text-yellow-400"],
+[class~="text-yellow-500"][class~="text-yellow-500"][class~="text-yellow-500"],
+[class~="text-yellow-600"][class~="text-yellow-600"][class~="text-yellow-600"],
+[class~="text-yellow-700"][class~="text-yellow-700"][class~="text-yellow-700"],
+[class~="text-yellow-800"][class~="text-yellow-800"][class~="text-yellow-800"] { color: hsl(var(--risk-medium) / 1); }
+
+[class~="to-blue-400/5"][class~="to-blue-400/5"][class~="to-blue-400/5"],
+[class~="to-purple-400/5"][class~="to-purple-400/5"][class~="to-purple-400/5"] { --tw-gradient-to: hsl(var(--primary) / 0.005) var(--tw-gradient-to-position); }
+
+[class~="to-blue-50"][class~="to-blue-50"][class~="to-blue-50"],
+[class~="to-cyan-50"][class~="to-cyan-50"][class~="to-cyan-50"],
+[class~="to-indigo-50"][class~="to-indigo-50"][class~="to-indigo-50"],
+[class~="to-indigo-500/10"][class~="to-indigo-500/10"][class~="to-indigo-500/10"],
+[class~="to-pink-50"][class~="to-pink-50"][class~="to-pink-50"],
+[class~="to-purple-50"][class~="to-purple-50"][class~="to-purple-50"] { --tw-gradient-to: hsl(var(--primary) / 0.1) var(--tw-gradient-to-position); }
+
+[class~="to-blue-500/0"][class~="to-blue-500/0"][class~="to-blue-500/0"] { --tw-gradient-to: hsl(var(--primary) / 0) var(--tw-gradient-to-position); }
+
+[class~="to-emerald-50"][class~="to-emerald-50"][class~="to-emerald-50"] { --tw-gradient-to: hsl(var(--risk-low) / 0.1) var(--tw-gradient-to-position); }
+
+[class~="to-emerald-600"][class~="to-emerald-600"][class~="to-emerald-600"],
+[class~="to-green-600"][class~="to-green-600"][class~="to-green-600"] { --tw-gradient-to: hsl(var(--risk-low) / 1) var(--tw-gradient-to-position); }
+
+[class~="to-green-400/5"][class~="to-green-400/5"][class~="to-green-400/5"] { --tw-gradient-to: hsl(var(--risk-low) / 0.005) var(--tw-gradient-to-position); }
+
+[class~="to-indigo-400/10"][class~="to-indigo-400/10"][class~="to-indigo-400/10"],
+[class~="to-purple-400/10"][class~="to-purple-400/10"][class~="to-purple-400/10"] { --tw-gradient-to: hsl(var(--primary) / 0.01) var(--tw-gradient-to-position); }
+
+[class~="to-orange-50"][class~="to-orange-50"][class~="to-orange-50"] { --tw-gradient-to: hsl(var(--risk-high) / 0.1) var(--tw-gradient-to-position); }
+
+[class~="to-orange-600"][class~="to-orange-600"][class~="to-orange-600"] { --tw-gradient-to: hsl(var(--risk-high) / 1) var(--tw-gradient-to-position); }
+
+[class~="to-red-400/5"][class~="to-red-400/5"][class~="to-red-400/5"] { --tw-gradient-to: hsl(var(--risk-critical) / 0.005) var(--tw-gradient-to-position); }
+
+[class~="to-red-600"][class~="to-red-600"][class~="to-red-600"] { --tw-gradient-to: hsl(var(--risk-critical) / 1) var(--tw-gradient-to-position); }
+
+[class~="to-slate-100"][class~="to-slate-100"][class~="to-slate-100"],
+[class~="to-slate-50"][class~="to-slate-50"][class~="to-slate-50"],
+[class~="to-slate-600"][class~="to-slate-600"][class~="to-slate-600"] { --tw-gradient-to: hsl(var(--secondary) / 1) var(--tw-gradient-to-position); }
+
+[class~="to-yellow-600"][class~="to-yellow-600"][class~="to-yellow-600"] { --tw-gradient-to: hsl(var(--risk-medium) / 1) var(--tw-gradient-to-position); }
+
+[class~="via-blue-50"][class~="via-blue-50"][class~="via-blue-50"] { --tw-gradient-to: hsl(var(--primary) / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), hsl(var(--primary) / 0.1) var(--tw-gradient-via-position), var(--tw-gradient-to); }
+
+[class~="via-blue-500/5"][class~="via-blue-500/5"][class~="via-blue-500/5"] { --tw-gradient-to: hsl(var(--primary) / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), hsl(var(--primary) / 0.05) var(--tw-gradient-via-position), var(--tw-gradient-to); }
+
+/* Solid legacy action colours need their semantic foreground, not legacy white. */
+button[class*="bg-blue-"][class*="bg-blue-"][class*="bg-blue-"],
+button[class*="bg-purple-"][class*="bg-purple-"][class*="bg-purple-"],
+button[class*="bg-teal-"][class*="bg-teal-"][class*="bg-teal-"],
+button[class*="bg-cyan-"][class*="bg-cyan-"][class*="bg-cyan-"],
+a[class*="bg-blue-"][class*="bg-blue-"][class*="bg-blue-"] { color: hsl(var(--primary-foreground)); }
+button[class*="bg-green-"][class*="bg-green-"][class*="bg-green-"],
+button[class*="bg-emerald-"][class*="bg-emerald-"][class*="bg-emerald-"] { color: hsl(var(--risk-low-foreground)); }
+button[class*="bg-red-"][class*="bg-red-"][class*="bg-red-"] { color: hsl(var(--risk-critical-foreground)); }
+button[class*="bg-yellow-"][class*="bg-yellow-"][class*="bg-yellow-"] { color: hsl(var(--risk-medium-foreground)); }
+/* Chart chrome inherits the same surfaces and text in both themes. */
+.recharts-cartesian-axis-tick-value, .recharts-pie-label-text { fill: hsl(var(--muted-foreground)); }
+.recharts-cartesian-grid line { stroke: hsl(var(--border)); }
+.recharts-default-tooltip { background-color: hsl(var(--popover)) !important; border-color: hsl(var(--border)) !important; color: hsl(var(--popover-foreground)) !important; }
+.recharts-tooltip-label { color: hsl(var(--popover-foreground)); }

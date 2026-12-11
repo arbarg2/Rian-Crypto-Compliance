@@ -13,3 +13,9 @@
 - [x] Unify landing and Quick Start Demo with midnight surfaces and semantic accents.
 - [x] Simplify the hero and add decorative transaction-route graphics without changing existing actions.
 - [x] Verify desktop/mobile presentation, demo action, Safe Check navigation and demo booking.
+
+# Application colour consistency
+
+- [x] Unify shared colours, legacy surfaces, charts and notifications.
+- [x] Apply the shared theme on every page while retaining the theme switch.
+- [x] Verify public pages, signed-in screens and wallet results.

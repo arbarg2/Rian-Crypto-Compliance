@@ -1,12 +1,11 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
   /* Light Mode - Premium Ocean & Crystal Palette */
-  --primary: 217 91% 58%;          /* Ocean blue */
+  --primary: 188 94% 36%;          /* Shared cyan action colour */
   --primary-variant: 220 85% 65%;  /* Lighter ocean */
   --primary-foreground: 0 0% 100%;
   --secondary: 210 40% 98%;        /* Crystal white */
@@ -98,14 +97,14 @@
 
 .dark {
   /* Dark Mode - Midnight Ocean & Neon Palette */
-  --primary: 217 91% 70%;          /* Bright ocean blue */
+  --primary: 187 90% 55%;          /* Shared cyan action colour */
   --primary-variant: 220 85% 75%;  /* Lighter ocean */
   --primary-foreground: 220 26% 14%;
   --secondary: 220 26% 14%;        /* Deep slate */
   --secondary-foreground: 220 9% 90%;
   --muted: 220 26% 14%;
-  --muted-foreground: 220 9% 46%;
-  --accent: 185 84% 55%;           /* Vibrant turquoise */
+  --muted-foreground: 220 12% 65%;
+  --accent: 187 90% 55%;           /* Same cyan for shared actions */
   --accent-variant: 188 94% 48%;   /* Deep turquoise */
   --accent-foreground: 220 26% 14%;
   --success: 142 71% 55%;          /* Bright emerald */
@@ -196,6 +195,8 @@
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
+  :root { color-scheme: light; }
+  :root.dark { color-scheme: dark; }
 }
 
 @layer utilities {

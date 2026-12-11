@@ -26,6 +26,7 @@ import Terms from "./pages/Terms";
 
 import { AuthPage } from "./components/auth/AuthPage";
 import OAuthConsent from "./pages/OAuthConsent";
+import "./styles/palette-compatibility.css";
 
 const queryClient = new QueryClient();
 

@@ -1,5 +1,4 @@
 .rian-landing {
-  --muted-foreground: 220 12% 65%;
   --landing-aurora: linear-gradient(115deg, hsl(var(--neon-cyan) / 0.06), transparent 48%, hsl(var(--neon-violet) / 0.06));
   --landing-glass: linear-gradient(140deg, hsl(var(--card) / 0.96), hsl(var(--secondary) / 0.35));
   --landing-rim: 0 1px 0 hsl(var(--neon-cyan) / 0.12) inset, 0 16px 48px hsl(var(--background) / 0.3);

@@ -12,9 +12,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [isDarkMode, setIsDarkMode] = useState(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('darkMode');
-      return saved ? JSON.parse(saved) : false;
+      return saved === 'false' ? false : true;
     }
-    return false;
+    return true;
   });
 
   useEffect(() => {
