@@ -31,6 +31,7 @@ import {
 } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 import { AgentTraceNode, traceTone } from '@/hooks/useAgentTrace';
+import { mergeTraceIntoGraph } from '@/lib/traceGraph';
 
 interface TransactionGraphProps {
   address: string;
@@ -47,6 +48,7 @@ interface GraphNode {
   transactionCount: number;
   totalValue: number;
   label?: string;
+  asset?: string;
 }
 
 interface GraphEdge {
@@ -58,6 +60,7 @@ interface GraphEdge {
   riskScore: number;
   txHash?: string;
   timestamp?: string;
+  asset?: string;
 }
 
 interface GraphData {
@@ -101,13 +104,8 @@ const copy = (text: string, label = 'Copied') => {
 
 // ---------- Component ----------
 export const TransactionGraph: React.FC<TransactionGraphProps> = ({ address, wallet, tracedNodes }) => {
-  const traced = useMemo(() => {
-    const m = new Map<string, AgentTraceNode>();
-    (tracedNodes ?? []).forEach((n) => { if (n.depth > 0 && !m.has(n.address.toLowerCase())) m.set(n.address.toLowerCase(), n); });
-    return m;
-  }, [tracedNodes]);
-  const [graphData, setGraphData] = useState<GraphData | null>(null);
-  const [status, setStatus] = useState<'loading' | 'ready' | 'empty' | 'unavailable'>('loading');
+  const [baseGraph, setGraphData] = useState<GraphData | null>(null);
+  const [baseStatus, setStatus] = useState<'loading' | 'ready' | 'empty' | 'unavailable'>('loading');
   const [selection, setSelection] = useState<Selection | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
 
@@ -133,6 +131,16 @@ export const TransactionGraph: React.FC<TransactionGraphProps> = ({ address, wal
   }, [address, wallet, providerError]);
 
 
+  // Lay the agent's traced hops over the network: matched to existing wallets
+  // by normalised address, or added with the transfer the agent followed.
+  const merged = useMemo(
+    () => mergeTraceIntoGraph(baseGraph, address, tracedNodes),
+    [baseGraph, address, tracedNodes],
+  );
+  const graphData = merged.graph as GraphData | null;
+  const hops = merged.hops;
+  const status = graphData && graphData.nodes.length > 1 && baseStatus !== 'loading' ? 'ready' : baseStatus;
+
   // Pre-compute node positions
   const positions = useMemo(() => {
     if (!graphData) return new Map<string, { x: number; y: number }>();
@@ -153,7 +161,7 @@ export const TransactionGraph: React.FC<TransactionGraphProps> = ({ address, wal
   }, [graphData]);
 
   const openNode = (node: GraphNode) => {
-    setSelection({ kind: 'node', node, trace: traced.get(node.address.toLowerCase()) });
+    setSelection({ kind: 'node', node, trace: hops.get(node.id) });
     setSheetOpen(true);
   };
 
@@ -271,8 +279,13 @@ export const TransactionGraph: React.FC<TransactionGraphProps> = ({ address, wal
                 <div className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full bg-risk-medium shadow-[0_0_8px_hsl(var(--risk-medium))]" />Medium</div>
                 <div className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full bg-risk-high shadow-[0_0_8px_hsl(var(--risk-high))]" />High</div>
                 <div className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full bg-risk-critical shadow-[0_0_8px_hsl(var(--risk-critical))]" />Critical</div>
-                {traced.size > 0 && (
+                {hops.size > 0 && (
                   <div className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full border-2 border-dashed border-neon-violet" />Traced by agent</div>
+                )}
+                {merged.added > 0 && (
+                  <span data-testid="graph-trace-note" className="basis-full">
+                    {baseGraph ? `${merged.added} wallets added from the agent's traced transfers.` : "Built from the transfers the agent followed — this record holds no other counterparty addresses."}
+                  </span>
                 )}
                 <span className="ml-auto hidden sm:inline">Tip: click any node or transaction line for details.</span>
               </div>
@@ -298,16 +311,16 @@ export const TransactionGraph: React.FC<TransactionGraphProps> = ({ address, wal
 
                 <svg className="w-full h-full relative" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet">
                   <defs>
-                    <marker id="arrow-low" markerWidth="10" markerHeight="10" refX="9" refY="3.5" orient="auto">
+                    <marker id="arrow-low" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="3.5" orient="auto">
                       <polygon points="0 0, 10 3.5, 0 7" fill="hsl(var(--risk-low))" />
                     </marker>
-                    <marker id="arrow-medium" markerWidth="10" markerHeight="10" refX="9" refY="3.5" orient="auto">
+                    <marker id="arrow-medium" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="3.5" orient="auto">
                       <polygon points="0 0, 10 3.5, 0 7" fill="hsl(var(--risk-medium))" />
                     </marker>
-                    <marker id="arrow-high" markerWidth="10" markerHeight="10" refX="9" refY="3.5" orient="auto">
+                    <marker id="arrow-high" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="3.5" orient="auto">
                       <polygon points="0 0, 10 3.5, 0 7" fill="hsl(var(--risk-high))" />
                     </marker>
-                    <marker id="arrow-critical" markerWidth="10" markerHeight="10" refX="9" refY="3.5" orient="auto">
+                    <marker id="arrow-critical" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="3.5" orient="auto">
                       <polygon points="0 0, 10 3.5, 0 7" fill="hsl(var(--risk-critical))" />
                     </marker>
                     <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
@@ -378,7 +391,7 @@ export const TransactionGraph: React.FC<TransactionGraphProps> = ({ address, wal
                     const fill = node.type === 'target' ? 'url(#node-target)' : `hsl(var(--risk-${tier}))`;
                     const ringColor = node.type === 'target' ? 'hsl(var(--primary))' : `hsl(var(--risk-${tier}))`;
                     const isSelected = selection?.kind === 'node' && selection.node.id === node.id;
-                    const hop = node.type === 'target' ? undefined : traced.get(node.address.toLowerCase());
+                    const hop = node.type === 'target' ? undefined : hops.get(node.id);
 
                     return (
                       <g key={node.id} className="cursor-pointer group" onClick={() => openNode(node)}>
@@ -524,7 +537,7 @@ const NodeDetail: React.FC<{ node: GraphNode; trace?: AgentTraceNode }> = ({ nod
 
         <div className="grid grid-cols-2 gap-3">
           <Stat label="Transactions" value={node.transactionCount.toLocaleString()} />
-          <Stat label="Total value" value={`${node.totalValue.toLocaleString()} ETH`} />
+          <Stat label="Total value" value={`${node.totalValue.toLocaleString()} ${node.asset ?? 'ETH'}`} />
         </div>
 
         <DetailRow label="Risk classification">
@@ -609,7 +622,7 @@ const EdgeDetail: React.FC<{ edge: GraphEdge; from: GraphNode; to: GraphNode }> 
         </DetailRow>
 
         <div className="grid grid-cols-2 gap-3">
-          <Stat label="Value" value={`${edge.value} ETH`} />
+          <Stat label="Value" value={`${edge.value} ${edge.asset ?? 'ETH'}`} />
           <Stat label="Transfers" value={edge.transactionCount.toString()} />
         </div>
 

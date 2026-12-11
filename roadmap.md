@@ -45,3 +45,8 @@
 - [x] Merge Cases into Compliance (one page, old link forwards).
 - [x] Show the agent-traced hops on the transaction flow page.
 - [x] Verify the merged page and the traced hops in the browser.
+
+# Hop rings on the network graph
+
+- [x] Match traced hops to graph wallets by normalised address, and add screened hops that are missing with their real transfer.
+- [x] Tests for the matching rule; verified on a real 13-hop record.

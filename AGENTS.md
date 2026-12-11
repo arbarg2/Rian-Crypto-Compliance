@@ -8,4 +8,5 @@
 - Map legacy palette utilities through the shared semantic compatibility stylesheet; keep future UI and chart colours token-based to avoid changing behavior while harmonizing existing screens.
 - Signed-in pages render the shared AppHeader and PageHeading inside an `app-backdrop` wrapper, and take their futuristic look from the `fx-*` classes in src/index.css (Card carries `fx-card`), so one stylesheet change restyles every page.
 - Cases live only on the Compliance page (`/compliance`, with view, filters and the open case in the URL); `/cases` just forwards there, so there is one case workflow to maintain.
-- Agent trace data for graphs comes from the useAgentTrace hook; the flow page draws the traced hops from it and passes them to TransactionGraph, so both views show the same hops.
+- Agent trace data for graphs comes from the useAgentTrace hook; TransactionGraph lays hops over the network only through mergeTraceIntoGraph in src/lib/traceGraph.ts (address-normalised matching, tested), so rings and added wallets always follow one rule.
+- Tests run on vitest 2 because the project is on Vite 5; move both together.
