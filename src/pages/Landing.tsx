@@ -1,18 +1,17 @@
 import Seo from '@/components/Seo';
 import React, { useEffect, useState } from 'react';
-import { Shield, Eye, CheckCircle, ArrowRight, Twitter, Linkedin, Lock, Zap, Globe, Users } from 'lucide-react';
+import { Shield, Eye, CheckCircle, ArrowRight, Twitter, Linkedin, Zap, Globe, Users, GitBranch, FileCheck2 } from 'lucide-react';
 import { useDemoWalletAnalysis } from '@/hooks/useDemoWalletAnalysis';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
-import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import EarlyAccessModal from '@/components/auth/EarlyAccessModal';
 import { QuickStartDemo } from '@/components/QuickStartDemo';
+import ForensicBackdrop from '@/components/landing/ForensicBackdrop';
+import './landing.css';
 import { useNavigate, Link } from 'react-router-dom';
-import { supabase } from '@/integrations/supabase/client';
 import { fetchRecentPublicChecks } from '@/services/referenceLookup';
 
 interface TickerItem {
@@ -78,7 +77,7 @@ const Landing = () => {
 
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="dark rian-landing min-h-screen bg-background text-foreground">
       <Seo title="Rìan — Blockchain Intelligence & Compliance" description="Screen any crypto wallet in seconds: risk scoring, OFAC sanctions screening and transaction tracing for compliance teams and everyday users." path="/" />
       {/* Header */}
       <header className="border-b border-border/50 bg-background/70 backdrop-blur-xl sticky top-0 z-50">
@@ -87,9 +86,9 @@ const Landing = () => {
             <div className="flex items-center space-x-3 animate-fade-in">
               <div className="relative">
                 <Shield className="w-9 h-9 text-accent" />
-                <div className="absolute inset-0 blur-xl bg-accent/40 -z-10 animate-pulse-slow" />
+
               </div>
-              <div className="text-3xl font-bold tracking-tight">Rìan</div>
+              <div className="text-2xl font-semibold">Rìan</div>
             </div>
             <div className="flex items-center gap-2">
               <Button
@@ -110,67 +109,59 @@ const Landing = () => {
         </div>
       </header>
 
-      {/* Hero Section — aurora mesh */}
-      <section className="relative px-4 pt-20 pb-24 md:pt-28 md:pb-32 bg-mesh overflow-hidden">
-        {/* floating glow orbs */}
-        <div className="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-neon-cyan/20 blur-3xl animate-float" />
-        <div className="pointer-events-none absolute top-40 right-1/4 w-[28rem] h-[28rem] rounded-full bg-neon-violet/20 blur-3xl animate-float" style={{ animationDelay: '1.5s' }} />
-
-        <div className="relative max-w-5xl mx-auto text-center">
-          <Badge className="bg-card/60 backdrop-blur border border-neon-cyan/30 text-neon-cyan mb-6 text-xs px-4 py-1.5 tracking-wider uppercase animate-fade-in">
-            <span className="w-1.5 h-1.5 rounded-full bg-neon-cyan mr-2 animate-pulse" />
-            Live · Multi-chain sanctions & risk intelligence
-          </Badge>
-
-          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 animate-fade-in leading-[1.05]">
-            Institutional-grade
-            <span className="block text-aurora">blockchain compliance intelligence.</span>
-          </h1>
-
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 animate-slide-up">
-            Rìan screens addresses across Bitcoin, Ethereum and Solana against the live OFAC SDN
-            list and thousands of tagged scam and drainer addresses — then turns the evidence into
-            audit-ready SAR narratives, case files and agentic MCP and API workflows for your team.
+      {/* Hero: concise offer, with decorative forensic routes, not mock findings. */}
+      <section className="landing-hero relative px-4 pt-10 pb-8 md:pt-14 md:pb-10 overflow-hidden border-b border-border/60">
+        <ForensicBackdrop />
+        <div className="max-w-5xl mx-auto text-center">
+          <p className="inline-flex items-center gap-2 text-xs font-medium text-accent mb-4">
+            <Shield className="w-3.5 h-3.5" /> CRYPTO RISK & SANCTIONS INTELLIGENCE
           </p>
-
-          <div className="flex flex-col sm:flex-row gap-3 justify-center items-center animate-scale-in mb-4">
-            <Button
-              onClick={() => setShowEarlyAccess(true)}
-              size="lg"
-              className="bg-aurora text-white px-8 py-6 text-base font-semibold border-0 animate-glow-pulse hover:scale-[1.03] transition-transform"
-            >
-              Book a compliance demo
-              <ArrowRight className="w-5 h-5 ml-2" />
+          <h1 className="landing-brand-title text-6xl md:text-8xl font-semibold leading-none mb-4">Rìan</h1>
+          <h2 className="text-3xl md:text-5xl font-semibold leading-tight mb-5">
+            Screen the wallet.<br />
+            <span className="text-accent">Follow the evidence.</span>
+          </h2>
+          <p className="text-base md:text-lg text-foreground/65 max-w-xl mx-auto mb-6 leading-relaxed">
+            Check crypto wallets for sanctions, scams and risky counterparties.
+            Turn the findings into a clear investigation.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center items-stretch sm:items-center mb-4">
+            <Button size="lg" onClick={() => navigate('/safe')} className="bg-accent text-accent-foreground hover:bg-accent/85 px-6">
+              Run a free Safe Check <ArrowRight className="w-4 h-4" />
             </Button>
-            <Button
-              variant="outline"
-              size="lg"
-              onClick={() => navigate('/safe')}
-              className="border-border/60 bg-card/40 backdrop-blur hover:border-neon-cyan/60 hover:text-neon-cyan px-8 py-6 text-base"
-            >
-              Run a free Safe Check
+            <Button variant="outline" size="lg" onClick={() => setShowEarlyAccess(true)} className="border-border bg-card/60 hover:bg-secondary hover:text-foreground px-6">
+              Book a compliance demo
             </Button>
           </div>
+          <div className="flex flex-wrap justify-center items-center gap-x-3 gap-y-1 text-xs text-foreground/55">
+            <span>Bitcoin</span><span aria-hidden="true">/</span><span>Ethereum</span><span aria-hidden="true">/</span><span>Solana screening</span>
+            <span className="hidden sm:inline text-border" aria-hidden="true">|</span>
+            <Link to="/methodology" className="underline underline-offset-4 hover:text-accent">How we score it</Link>
+          </div>
+          <div className="grid grid-cols-3 max-w-xl mx-auto mt-8 md:mt-10 mb-2">
+            {[
+              { Icon: Shield, title: 'Screen', detail: 'Sanctions & scams', tone: 'text-accent border-accent/30 bg-accent/5' },
+              { Icon: GitBranch, title: 'Trace', detail: 'Counterparty trails', tone: 'text-primary border-primary/30 bg-primary/5' },
+              { Icon: FileCheck2, title: 'Review', detail: 'Evidence & case files', tone: 'text-risk-low border-risk-low/30 bg-risk-low/5' },
+            ].map(({ Icon, title, detail, tone }) => (
+              <div key={title} className="landing-signal flex flex-col items-center gap-2">
+                <div className={`w-12 h-12 rounded-lg border flex items-center justify-center ${tone}`}><Icon className="w-5 h-5" /></div>
+                <span className="text-sm font-medium">{title}</span>
+                <span className="text-[11px] text-foreground/55">{detail}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-          <p className="text-xs text-muted-foreground mb-10">
-            Evidence-bound scoring · no fabricated data · Bitcoin and Ethereum in full, Solana
-            screening only.{' '}
-            <Link to="/methodology" className="text-neon-cyan hover:underline">
-              How we score it
-            </Link>
-          </p>
-
-
-          {/* Live verdict ticker — real recent public checks */}
+      <section className="px-4 py-10 md:py-12">
+        <div className="max-w-6xl mx-auto">
           {tickerItems.length > 0 && (
-            <div className="marquee-mask relative max-w-4xl mx-auto">
+            <div className="marquee-mask relative max-w-4xl mx-auto mb-10 overflow-hidden" aria-label="Recent public wallet checks">
               <div className="marquee-track gap-3 py-2">
                 {[...tickerItems, ...tickerItems].map((item, i) => (
-                  <div
-                    key={i}
-                    className={`flex items-center gap-2 shrink-0 px-3.5 py-1.5 rounded-full border text-xs font-mono backdrop-blur bg-card/40 ${verdictStyles[item.verdict]}`}
-                  >
-                    <span className="font-semibold uppercase tracking-wider text-[10px]">{item.verdict}</span>
+                  <div key={i} className={`flex items-center gap-2 shrink-0 px-3.5 py-1.5 rounded-md border text-xs font-mono bg-card/40 ${verdictStyles[item.verdict]}`}>
+                    <span className="font-semibold uppercase text-[10px]">{item.verdict}</span>
                     <span className="opacity-80">{item.addr}</span>
                     <span className="opacity-60">· {item.label}</span>
                   </div>
@@ -178,91 +169,81 @@ const Landing = () => {
               </div>
             </div>
           )}
-
-          {/* Feature cards */}
-          <h2 className="relative mt-16 text-2xl md:text-3xl font-bold tracking-tight">
-            What Rìan checks
-          </h2>
-          <div className="relative mt-6 grid md:grid-cols-3 gap-5 max-w-5xl mx-auto">
+          <div className="flex items-center gap-4 mb-6"><h2 className="text-xl font-semibold shrink-0">What Rìan checks</h2><div className="h-px flex-1 bg-border/60" /></div>
+          <div className="grid md:grid-cols-3 gap-5">
             {[
-              { Icon: Zap, color: 'text-neon-cyan', title: 'Sanctions & scam lists', body: 'The real OFAC SDN list plus thousands of Etherscan-tagged phishing and drainer addresses, re-synced daily.' },
-              { Icon: Shield, color: 'text-neon-violet', title: 'Live token approvals', body: 'Scans your Ethereum wallet for unlimited and high-risk allowances that a contract could still drain.' },
-              { Icon: Eye, color: 'text-neon-magenta', title: 'Counterparty trail', body: 'Walks who a wallet has actually transacted with and flags mixers and sanctioned counterparties.' },
+              { Icon: Zap, color: 'text-accent', title: 'Sanctions & scam lists', body: 'The real OFAC SDN list plus thousands of Etherscan-tagged phishing and drainer addresses, re-synced daily.' },
+              { Icon: Shield, color: 'text-primary', title: 'Live token approvals', body: 'Scans your Ethereum wallet for unlimited and high-risk allowances that a contract could still drain.' },
+              { Icon: Eye, color: 'text-risk-low', title: 'Counterparty trail', body: 'Walks who a wallet has actually transacted with and flags mixers and sanctioned counterparties.' },
             ].map(({ Icon, color, title, body }) => (
-              <div
-                key={title}
-                className="border-glow rounded-2xl bg-card/60 backdrop-blur p-6 text-left"
-              >
-                <div className={`w-11 h-11 rounded-xl bg-background/60 flex items-center justify-center mb-4 ${color}`}>
-                  <Icon className="w-5 h-5" />
-                </div>
-                <h3 className="font-semibold text-lg mb-1.5">{title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{body}</p>
+              <div key={title} className="landing-glass rounded-lg border border-border/70 p-6 transition-colors hover:border-accent/30">
+                <Icon className={`w-6 h-6 mb-5 ${color}`} />
+                <h3 className="font-semibold text-base mb-2">{title}</h3>
+                <p className="text-sm text-foreground/60 leading-relaxed">{body}</p>
               </div>
             ))}
           </div>
-
         </div>
       </section>
 
       {/* Quick Start Demo Section */}
-      <section className="px-4 py-16">
+      <section className="px-4 py-12 md:py-16 border-t border-border/50">
         <div className="max-w-4xl mx-auto">
           <QuickStartDemo onTryDemo={handleTryDemo} />
         </div>
       </section>
 
       {/* Benefits Section */}
-      <section className="px-4 py-16 bg-white/50 dark:bg-slate-800/50">
+      <section className="px-4 py-12 md:py-16 bg-card/30 border-t border-border/50">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12 animate-fade-in">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-slate-100 mb-4">
-              Uncover Clear Risks, Streamline Compliance, Built for Trust
+            <h2 className="text-2xl md:text-3xl font-semibold text-foreground mb-3">
+              From a wallet check to a clearer case.
             </h2>
-            <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto">
-              Empower your compliance and investigation teams with institutional-grade blockchain intelligence
+            <p className="text-base text-foreground/60 max-w-2xl mx-auto">
+              Screening, investigation and reporting — together in one workspace.
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            <Card className="bg-white/80 dark:bg-slate-800/80 backdrop-blur border-0 shadow-lg hover:shadow-xl transition-all duration-300 hover-lift group">
+            <Card className="landing-glass rounded-lg border-border/70 transition-colors hover:border-accent/30 group">
               <CardHeader>
                 <div className="w-12 h-12 bg-gradient-to-br from-accent/10 to-accent/20 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-200">
                   <Globe className="w-6 h-6 text-accent" />
                 </div>
-                <CardTitle className="text-slate-900 dark:text-slate-100">Uncover Clear Risks</CardTitle>
+                <CardTitle className="text-foreground">Uncover Clear Risks</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-slate-600 dark:text-slate-400">
+                <p className="text-foreground/60">
                   Rapidly identify critical risk indicators, clearly understand transaction flows, and transform complex blockchain data into actionable insights.
                 </p>
               </CardContent>
             </Card>
 
-            <Card className="bg-white/80 dark:bg-slate-800/80 backdrop-blur border-0 shadow-lg hover:shadow-xl transition-all duration-300 hover-lift group">
+            <Card className="landing-glass rounded-lg border-border/70 transition-colors hover:border-accent/30 group">
               <CardHeader>
                 <div className="w-12 h-12 bg-gradient-to-br from-primary/10 to-primary/20 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-200">
                   <CheckCircle className="w-6 h-6 text-primary" />
                 </div>
-                <CardTitle className="text-slate-900 dark:text-slate-100">Streamline Compliance</CardTitle>
+                <CardTitle className="text-foreground">Streamline Compliance</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-slate-600 dark:text-slate-400">
+                <p className="text-foreground/60">
                   Automate wallet risk assessments, streamline sanctions checking, and generate regulatory-ready reports with comprehensive audit trails.
                 </p>
               </CardContent>
             </Card>
 
-            <Card className="bg-white/80 dark:bg-slate-800/80 backdrop-blur border-0 shadow-lg hover:shadow-xl transition-all duration-300 hover-lift group">
+            <Card className="landing-glass rounded-lg border-border/70 transition-colors hover:border-accent/30 group">
               <CardHeader>
-                <div className="w-12 h-12 bg-gradient-to-br from-purple-100 to-purple-200 dark:from-purple-900/20 dark:to-purple-800/20 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-200">
-                  <Users className="w-6 h-6 text-purple-600 dark:text-purple-400" />
+                <div className="w-12 h-12 bg-risk-low/10 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-200">
+                  <Users className="w-6 h-6 text-risk-low" />
                 </div>
-                <CardTitle className="text-slate-900 dark:text-slate-100">Built for Trust</CardTitle>
+                <CardTitle className="text-foreground">Built for Trust</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-slate-600 dark:text-slate-400">
-                  Enterprise-grade security, multi-tenant architecture, and institutional compliance 
+                <p className="text-foreground/60">
+                  Enterprise-grade security, multi-tenant architecture, and institutional compliance
                   standards ensure your data remains secure and private.
                 </p>
               </CardContent>
@@ -272,20 +253,20 @@ const Landing = () => {
       </section>
 
       {/* Footer */}
-      <footer className="bg-slate-900 dark:bg-slate-950 text-white py-12">
+      <footer className="bg-background text-foreground border-t border-border/60 py-10">
         <div className="max-w-6xl mx-auto px-4">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <div className="flex items-center space-x-3 mb-6 md:mb-0">
               <Shield className="w-6 h-6 text-accent animate-pulse-slow" />
               <span className="text-xl font-bold">Rìan</span>
             </div>
-            
-            <div className="flex items-center space-x-6 mb-6 md:mb-0">
+
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 mb-6 md:mb-0">
               <Dialog>
                 <DialogTrigger asChild>
-                  <button className="text-slate-400 hover:text-white transition-colors hover-scale">
+                  <Button variant="link" className="h-auto p-0 text-muted-foreground hover:text-foreground">
                     Privacy Policy
-                  </button>
+                  </Button>
                 </DialogTrigger>
                 <DialogContent className="max-w-4xl max-h-[80vh]">
                   <DialogHeader>
@@ -293,10 +274,10 @@ const Landing = () => {
                   </DialogHeader>
                   <ScrollArea className="h-[60vh] pr-4">
                     <div className="space-y-6 text-sm">
-                      <p className="text-slate-600 dark:text-slate-400">
+                      <p className="text-foreground/60">
                         <em>Last updated: January 11, 2025</em>
                       </p>
-                      
+
                       <p>
                         Welcome to <strong>Rìan</strong>. Your privacy matters to us. This Privacy Policy explains what data we collect, why we collect it, how we use it, and your rights.
                       </p>
@@ -313,34 +294,34 @@ const Landing = () => {
                         <h3 className="text-lg font-semibold mb-3">2. What Data We Collect</h3>
                         <p className="mb-4">We collect only the minimum data needed to provide the service:</p>
                         <div className="overflow-x-auto">
-                          <table className="w-full border-collapse border border-slate-300 dark:border-slate-600">
+                          <table className="w-full border-collapse border border-border">
                             <thead>
-                              <tr className="bg-slate-100 dark:bg-slate-800">
-                                <th className="border border-slate-300 dark:border-slate-600 p-2 text-left">Data Type</th>
-                                <th className="border border-slate-300 dark:border-slate-600 p-2 text-left">What We Collect</th>
-                                <th className="border border-slate-300 dark:border-slate-600 p-2 text-left">Why We Collect It</th>
+                              <tr className="bg-secondary">
+                                <th className="border border-border p-2 text-left">Data Type</th>
+                                <th className="border border-border p-2 text-left">What We Collect</th>
+                                <th className="border border-border p-2 text-left">Why We Collect It</th>
                               </tr>
                             </thead>
                             <tbody>
                               <tr>
-                                <td className="border border-slate-300 dark:border-slate-600 p-2 font-medium">Account Information</td>
-                                <td className="border border-slate-300 dark:border-slate-600 p-2">Email address, sign-up date, login history</td>
-                                <td className="border border-slate-300 dark:border-slate-600 p-2">To create and manage your account</td>
+                                <td className="border border-border p-2 font-medium">Account Information</td>
+                                <td className="border border-border p-2">Email address, sign-up date, login history</td>
+                                <td className="border border-border p-2">To create and manage your account</td>
                               </tr>
                               <tr>
-                                <td className="border border-slate-300 dark:border-slate-600 p-2 font-medium">Investigation Records</td>
-                                <td className="border border-slate-300 dark:border-slate-600 p-2">Wallet addresses, risk scores, case notes</td>
-                                <td className="border border-slate-300 dark:border-slate-600 p-2">To provide compliance risk assessments</td>
+                                <td className="border border-border p-2 font-medium">Investigation Records</td>
+                                <td className="border border-border p-2">Wallet addresses, risk scores, case notes</td>
+                                <td className="border border-border p-2">To provide compliance risk assessments</td>
                               </tr>
                               <tr>
-                                <td className="border border-slate-300 dark:border-slate-600 p-2 font-medium">Usage Data</td>
-                                <td className="border border-slate-300 dark:border-slate-600 p-2">Number of investigations, last login</td>
-                                <td className="border border-slate-300 dark:border-slate-600 p-2">To monitor service usage and performance</td>
+                                <td className="border border-border p-2 font-medium">Usage Data</td>
+                                <td className="border border-border p-2">Number of investigations, last login</td>
+                                <td className="border border-border p-2">To monitor service usage and performance</td>
                               </tr>
                             </tbody>
                           </table>
                         </div>
-                        <p className="mt-4 text-green-600 dark:text-green-400">✅ We <strong>do not</strong> collect sensitive personal data (e.g., name, address, financial account numbers).</p>
+                        <p className="mt-4 text-risk-low">✅ We <strong>do not</strong> collect sensitive personal data (e.g., name, address, financial account numbers).</p>
                       </div>
 
                       <div>
@@ -407,32 +388,32 @@ const Landing = () => {
                   </ScrollArea>
                 </DialogContent>
               </Dialog>
-              <Link to="/terms" className="text-slate-400 hover:text-white transition-colors hover-scale">Terms of Service</Link>
-              <Link to="/methodology" className="text-slate-400 hover:text-white transition-colors hover-scale">Methodology</Link>
-              <Link to="/security-policy" className="text-slate-400 hover:text-white transition-colors hover-scale">Security</Link>
+              <Link to="/terms" className="text-muted-foreground hover:text-foreground transition-colors hover-scale">Terms of Service</Link>
+              <Link to="/methodology" className="text-muted-foreground hover:text-foreground transition-colors hover-scale">Methodology</Link>
+              <Link to="/security-policy" className="text-muted-foreground hover:text-foreground transition-colors hover-scale">Security</Link>
 
             </div>
-            
+
             <div className="flex items-center space-x-4">
-              <a href="#" className="text-slate-400 hover:text-accent transition-colors hover-scale">
+              <a href="#" className="text-muted-foreground hover:text-accent transition-colors hover-scale">
                 <Twitter className="w-5 h-5" />
               </a>
-              <a href="#" className="text-slate-400 hover:text-accent transition-colors hover-scale">
+              <a href="#" className="text-muted-foreground hover:text-accent transition-colors hover-scale">
                 <Linkedin className="w-5 h-5" />
               </a>
             </div>
           </div>
-          
-          <div className="border-t border-slate-800 mt-8 pt-8 text-center text-slate-400">
+
+          <div className="border-t border-border/60 mt-8 pt-8 text-center text-muted-foreground">
             <p>&copy; 2025 Rìan. All rights reserved.</p>
           </div>
         </div>
       </footer>
 
       {/* Modals */}
-      <EarlyAccessModal 
-        isOpen={showEarlyAccess} 
-        onClose={() => setShowEarlyAccess(false)} 
+      <EarlyAccessModal
+        isOpen={showEarlyAccess}
+        onClose={() => setShowEarlyAccess(false)}
       />
     </div>
   );

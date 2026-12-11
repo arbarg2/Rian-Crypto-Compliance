@@ -7,3 +7,9 @@
 
 - [x] Google sign-in button
 - [x] Microsoft sign-in button
+
+# Landing visual refresh
+
+- [x] Unify landing and Quick Start Demo with midnight surfaces and semantic accents.
+- [x] Simplify the hero and add decorative transaction-route graphics without changing existing actions.
+- [x] Verify desktop/mobile presentation, demo action, Safe Check navigation and demo booking.

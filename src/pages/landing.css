@@ -1,0 +1,62 @@
+.rian-landing {
+  --muted-foreground: 220 12% 65%;
+  --landing-aurora: linear-gradient(115deg, hsl(var(--neon-cyan) / 0.06), transparent 48%, hsl(var(--neon-violet) / 0.06));
+  --landing-glass: linear-gradient(140deg, hsl(var(--card) / 0.96), hsl(var(--secondary) / 0.35));
+  --landing-rim: 0 1px 0 hsl(var(--neon-cyan) / 0.12) inset, 0 16px 48px hsl(var(--background) / 0.3);
+  letter-spacing: 0;
+}
+.landing-hero {
+  isolation: isolate;
+  background: var(--landing-aurora);
+}
+.landing-routes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+.landing-brand-title {
+  text-shadow: 0 0 60px hsl(var(--neon-cyan) / 0.12);
+}
+.landing-glass {
+  background: var(--landing-glass);
+  box-shadow: var(--landing-rim);
+  backdrop-filter: blur(16px);
+}
+.landing-signal {
+  position: relative;
+}
+.landing-signal::after {
+  content: '';
+  position: absolute;
+  top: 23px;
+  left: calc(50% + 34px);
+  width: calc(100% - 68px);
+  height: 1px;
+  background: hsl(var(--accent) / 0.25);
+}
+.landing-signal:last-child::after { display: none; }
+.rian-landing footer a, .rian-landing footer button { white-space: normal; }
+.rian-landing .fixed > .bg-white {
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  border: 1px solid hsl(var(--border));
+  border-radius: 8px;
+}
+.rian-landing .fixed .text-slate-900 { color: hsl(var(--foreground)); }
+.rian-landing .fixed .text-slate-600,
+.rian-landing .fixed .text-slate-400 { color: hsl(var(--muted-foreground)); }
+.rian-landing .fixed .bg-blue-100,
+.rian-landing .fixed .bg-blue-50 { background: hsl(var(--accent) / 0.1); }
+.rian-landing .fixed .text-blue-600,
+.rian-landing .fixed .text-blue-700 { color: hsl(var(--accent)); }
+.rian-landing .fixed .bg-blue-600 { background: hsl(var(--accent)); color: hsl(var(--accent-foreground)); }
+.rian-landing .fixed .bg-blue-600:hover { background: hsl(var(--accent) / 0.85); }
+@media (prefers-reduced-motion: reduce) {
+  .rian-landing *, .rian-landing *::before, .rian-landing *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

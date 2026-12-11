@@ -1,7 +1,6 @@
 
 import React from 'react';
 import { Play, Copy, CheckCircle } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 
@@ -33,56 +32,68 @@ export function QuickStartDemo({ onTryDemo }: QuickStartDemoProps) {
 
   const getRiskColor = (risk: string) => {
     switch (risk) {
-      case 'Low': return 'bg-green-100 text-green-800 border-green-200';
-      case 'Medium': return 'bg-yellow-100 text-yellow-800 border-yellow-200';
-      case 'High': return 'bg-red-100 text-red-800 border-red-200';
-      default: return 'bg-gray-100 text-gray-800 border-gray-200';
+      case 'Low': return 'bg-risk-low/10 text-risk-low border-risk-low/25';
+      case 'Medium': return 'bg-risk-medium/10 text-risk-medium border-risk-medium/25';
+      case 'High': return 'bg-risk-high/10 text-risk-high border-risk-high/25';
+      default: return 'bg-muted text-muted-foreground border-border';
     }
   };
 
   return (
-    <Card className="bg-gradient-to-br from-emerald-50 to-teal-50 border-emerald-200">
-      <CardHeader>
-        <CardTitle className="flex items-center text-emerald-900">
-          <Play className="w-5 h-5 mr-2" />
-          Try It Now - No Signup Required
-        </CardTitle>
-        <p className="text-emerald-700 text-sm">
-          Experience Rian in under 60 seconds with these sample addresses
+    <div className="space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+        <p className="text-xs font-medium text-accent mb-3">QUICK START</p>
+        <h2 className="text-2xl md:text-3xl font-semibold text-foreground">
+          Your first investigation starts here.
+        </h2>
+        <p className="text-muted-foreground text-sm mt-2">
+          Choose a sample wallet. No account required.
         </p>
-      </CardHeader>
-      <CardContent className="space-y-4">
+        </div>
+        <Badge variant="outline" className="w-fit border-accent/25 bg-accent/5 text-accent gap-2 py-1.5">
+          <Play className="w-3 h-3" /> No signup required
+        </Badge>
+      </div>
+      <div className="landing-glass rounded-lg border border-border/70 overflow-hidden">
+      <div className="flex items-center justify-between px-5 py-3 border-b border-border/60 text-xs text-muted-foreground">
+        <span className="font-mono">WALLET EXPLORER</span>
+        <span>BTC · ETH</span>
+      </div>
+      <div className="divide-y divide-border/50">
         {demoAddresses.map((demo, index) => (
-          <div key={index} className="flex items-center justify-between p-4 bg-white/80 rounded-lg border border-emerald-100">
+          <div key={index} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 transition-colors hover:bg-accent/5">
             <div className="flex-1 min-w-0">
-              <div className="flex items-center space-x-2 mb-1">
-                <Badge variant="outline" className="text-xs">
+              <div className="flex flex-wrap items-center gap-2 mb-2">
+                <Badge variant="outline" className="text-xs font-mono rounded-md bg-secondary/60 border-border/70">
                   {demo.network}
                 </Badge>
-                <Badge className={`${getRiskColor(demo.expectedRisk)} text-xs border`}>
+                <Badge className={`${getRiskColor(demo.expectedRisk)} text-xs border rounded-md`}>
                   {demo.expectedRisk} Risk
                 </Badge>
               </div>
-              <p className="font-mono text-xs text-slate-600 truncate">
+              <p className="font-mono text-xs text-foreground/80 break-all">
                 {demo.address}
               </p>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-xs text-muted-foreground mt-1.5">
                 {demo.description}
               </p>
             </div>
-            <div className="flex items-center space-x-2 ml-4">
+            <div className="flex items-center gap-2 self-end sm:self-center shrink-0">
               <Button
-                size="sm"
-                variant="outline"
+                size="icon"
+                variant="ghost"
+                title={`Copy ${demo.network} sample address`}
+                aria-label={`Copy ${demo.network} sample address ${index + 1}`}
                 onClick={() => navigator.clipboard.writeText(demo.address)}
-                className="p-2"
+                className="h-9 w-9 text-muted-foreground hover:bg-secondary hover:text-foreground"
               >
-                <Copy className="w-3 h-3" />
+                <Copy className="w-4 h-4" />
               </Button>
               <Button
                 size="sm"
                 onClick={() => onTryDemo(demo.address)}
-                className="bg-emerald-600 hover:bg-emerald-700 text-white"
+                className="bg-accent text-accent-foreground hover:bg-accent/85"
               >
                 <Play className="w-3 h-3 mr-1" />
                 Try
@@ -90,24 +101,16 @@ export function QuickStartDemo({ onTryDemo }: QuickStartDemoProps) {
             </div>
           </div>
         ))}
-        
-        <div className="text-center pt-4 border-t border-emerald-200">
-          <div className="flex items-center justify-center space-x-4 text-xs text-emerald-600">
-            <div className="flex items-center space-x-1">
-              <CheckCircle className="w-3 h-3" />
-              <span>Real-time Analysis</span>
-            </div>
-            <div className="flex items-center space-x-1">
-              <CheckCircle className="w-3 h-3" />
-              <span>No Registration</span>
-            </div>
-            <div className="flex items-center space-x-1">
-              <CheckCircle className="w-3 h-3" />
-              <span>Instant Results</span>
-            </div>
+      </div>
+      </div>
+      <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
+        {['Real-time Analysis', 'No Registration', 'Instant Results'].map(label => (
+          <div key={label} className="flex items-center gap-1.5">
+            <CheckCircle className="w-3.5 h-3.5 text-accent" />
+            <span>{label}</span>
           </div>
-        </div>
-      </CardContent>
-    </Card>
+        ))}
+      </div>
+    </div>
   );
 }
