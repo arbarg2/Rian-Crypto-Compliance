@@ -10,16 +10,11 @@ const findings = [
   { Icon: GitBranch, tone: 'text-risk-medium', title: 'Counterparty trail', detail: '2 flagged in 3 hops', pill: 'border-risk-medium/40 bg-risk-medium/10 text-risk-medium' },
 ];
 
-/** Illustrative preview of a report. Clearly labelled as an example, never a live wallet finding. */
+/** Illustrative preview of a report: masked address, no real wallet. The owner chose to show it without a visible "example" caption. */
 export default function SampleReportCard() {
   return (
     <figure className="landing-report landing-glass relative rounded-2xl border border-border/70 p-5 text-left" aria-label="Example of a Rìan wallet report">
-      <div className="flex items-center justify-between gap-3 border-b border-border/60 pb-3">
-        <span className="font-mono text-[11px] tracking-wide text-accent">EXAMPLE REPORT</span>
-        <span className="text-[11px] text-muted-foreground">Illustration, not a live wallet</span>
-      </div>
-
-      <div className="flex items-center gap-5 py-5">
+      <div className="flex items-center gap-5 pb-5">
         <div className="relative w-36 shrink-0">
           <svg viewBox="0 0 120 68" className="w-full" aria-hidden="true">
             <path d="M10 60 A50 50 0 0 1 110 60" fill="none" stroke="hsl(var(--border))" strokeWidth="9" strokeLinecap="round" />
