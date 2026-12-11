@@ -85,8 +85,8 @@ const Landing = () => {
               OFAC list synced daily · Bitcoin · Ethereum · Solana
             </p>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06] mb-5">
-              Screen any<br />
-              crypto wallet<br />
+              Screen any{' '}<br />
+              crypto wallet{' '}<br />
               <span className="text-aurora">in seconds.</span>
             </h1>
             <p className="text-base md:text-lg text-foreground/65 max-w-xl mb-7 leading-relaxed">
