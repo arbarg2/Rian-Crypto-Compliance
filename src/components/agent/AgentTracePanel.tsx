@@ -274,7 +274,7 @@ const AgentTracePanel: React.FC<Props> = ({ address, network, recordId, workspac
                   </Badge>
                 )}
               </div>
-              <div className="prose prose-invert prose-sm max-w-none rounded-lg border border-border/40 bg-muted/20 p-4">
+              <div className="prose dark:prose-invert prose-sm max-w-none rounded-lg border border-border/40 bg-muted/20 p-4">
                 <ReactMarkdown>{trace.narrative}</ReactMarkdown>
               </div>
             </div>

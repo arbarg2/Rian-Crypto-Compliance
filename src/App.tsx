@@ -3,13 +3,12 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { DemoProvider } from "@/contexts/DemoContext";
 import Index from "./pages/Index";
 import Landing from "./pages/Landing";
-import CaseManagementPage from "./pages/CaseManagement";
 import ComplianceDashboard from "./pages/ComplianceDashboard";
 import NotFound from "./pages/NotFound";
 import ApiDocs from "./pages/ApiDocs";
@@ -44,7 +43,7 @@ const App = () => (
                 <Route path="/dashboard" element={<Index />} />
                 <Route path="/record/:recordId" element={<Index />} />
                 <Route path="/wallets/:recordId/flow" element={<WalletTransactionFlow />} />
-                <Route path="/cases" element={<CaseManagementPage />} />
+                <Route path="/cases" element={<Navigate to="/compliance?view=cases" replace />} />
                 <Route path="/compliance" element={<ComplianceDashboard />} />
                 <Route path="/all-records" element={<AllRecords />} />
                 <Route path="/bulk-analysis" element={<BulkAnalysis />} />

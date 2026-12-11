@@ -1,7 +1,8 @@
 import { PageHeading } from '@/components/layout/PageHeading';
-import { ShieldCheck } from 'lucide-react';
+import { ShieldCheck, Network } from 'lucide-react';
+import { CaseChartsPanel } from '@/components/charts/CaseChartsPanel';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { lookupSanctionsAddress } from '@/services/referenceLookup';
 import { useAuth } from '@/contexts/AuthContext';
@@ -31,6 +32,8 @@ const WORKFLOW: { value: string; label: string }[] = [
   { value: 'cleared', label: 'Cleared' },
   { value: 'closed', label: 'Closed' },
 ];
+const VIEWS = ['flagged', 'cases', 'all'] as const;
+type View = (typeof VIEWS)[number];
 const statusLabel = (s?: string | null) => WORKFLOW.find((w) => w.value === s)?.label ?? 'Not a case';
 
 const riskTone = (level?: string) => {
@@ -45,9 +48,23 @@ export default function ComplianceDashboard() {
   const navigate = useNavigate();
   const [records, setRecords] = useState<Rec[]>([]);
   const [busy, setBusy] = useState(true);
-  const [filter, setFilter] = useState<'flagged' | 'cases' | 'all'>('flagged');
-  const [q, setQ] = useState('');
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  // View, search, filters and the open case live in the URL so a case can be linked to
+  const [params, setParams] = useSearchParams();
+  const view = params.get('view');
+  const filter: View = VIEWS.includes(view as View) ? (view as View) : 'flagged';
+  const q = params.get('q') ?? '';
+  const status = params.get('status') ?? 'all';
+  const risk = params.get('risk') ?? 'all';
+  const selectedId = params.get('case');
+  const setParam = (key: string, value: string, fallback = '') =>
+    setParams((prev) => {
+      const next = new URLSearchParams(prev);
+      if (!value || value === fallback) next.delete(key); else next.set(key, value);
+      return next;
+    }, { replace: true });
+  const setFilter = (v: View) => setParam('view', v, 'flagged');
+  const setQ = (v: string) => setParam('q', v);
+  const setSelectedId = (v: string) => setParam('case', v);
 
   const load = useCallback(async () => {
     setBusy(true);
@@ -70,6 +87,11 @@ export default function ComplianceDashboard() {
     let r = records;
     if (filter === 'flagged') r = r.filter((x) => x.is_flagged);
     if (filter === 'cases') r = r.filter((x) => x.is_case);
+    if (status !== 'all') r = r.filter((x) => x.is_case && x.case_status === status);
+    if (risk !== 'all') r = r.filter((x) => {
+      const l = (x.risk_level || '').toLowerCase();
+      return l === risk || (risk === 'high' && l === 'critical');
+    });
     if (q.trim()) {
       const s = q.trim().toLowerCase();
       r = r.filter((x) =>
@@ -77,7 +99,7 @@ export default function ComplianceDashboard() {
       );
     }
     return r;
-  }, [records, filter, q]);
+  }, [records, filter, q, status, risk]);
 
   const selected = records.find((r) => r.id === selectedId) || list[0] || null;
 
@@ -94,7 +116,7 @@ export default function ComplianceDashboard() {
   return (
     <div className="min-h-screen app-backdrop">
       <AppHeader />
-      <PageHeading icon={ShieldCheck} eyebrow="Workflow" title="Compliance dashboard" description="Flag wallets, review the agent trace and OFAC evidence, and move cases through review." />
+      <PageHeading icon={ShieldCheck} eyebrow="Workflow" title="Cases & compliance" description="Every case in one place: flag wallets, review the agent trace and OFAC evidence, and move cases through review." />
       <main className="max-w-7xl mx-auto px-4 py-6 space-y-6">
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -111,10 +133,12 @@ export default function ComplianceDashboard() {
           ))}
         </div>
 
+        <CaseChartsPanel />
+
         <div className="grid lg:grid-cols-[360px_1fr] gap-6">
           <Card className="p-3 space-y-3 h-fit">
             <div className="flex gap-1">
-              {(['flagged', 'cases', 'all'] as const).map((f) => (
+              {VIEWS.map((f) => (
                 <Button key={f} size="sm" variant={filter === f ? 'default' : 'ghost'} onClick={() => setFilter(f)} className="capitalize flex-1">
                   {f}
                 </Button>
@@ -123,6 +147,24 @@ export default function ComplianceDashboard() {
             <div className="relative">
               <Search className="w-4 h-4 absolute left-2 top-2.5 text-muted-foreground" />
               <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Address, record or case ID" className="pl-8" />
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <Select value={status} onValueChange={(v) => setParam('status', v, 'all')}>
+                <SelectTrigger aria-label="Case status" className="h-9"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All statuses</SelectItem>
+                  {WORKFLOW.map((w) => <SelectItem key={w.value} value={w.value}>{w.label}</SelectItem>)}
+                </SelectContent>
+              </Select>
+              <Select value={risk} onValueChange={(v) => setParam('risk', v, 'all')}>
+                <SelectTrigger aria-label="Risk level" className="h-9"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All risk levels</SelectItem>
+                  <SelectItem value="high">High risk</SelectItem>
+                  <SelectItem value="medium">Medium risk</SelectItem>
+                  <SelectItem value="low">Low risk</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
             {busy ? (
               <div className="flex justify-center py-8"><Loader2 className="w-5 h-5 animate-spin text-muted-foreground" /></div>
@@ -259,6 +301,9 @@ function CaseDetail({ rec, onChange, reload }: { rec: Rec; onChange: (p: Partial
                 <SelectItem value="high">High priority</SelectItem>
               </SelectContent>
             </Select>
+            <Button size="sm" variant="ghost" onClick={() => navigate(`/wallets/${rec.id}/flow`)}>
+              <Network className="w-4 h-4 mr-1" />Money trail graph
+            </Button>
             <Button size="sm" variant="ghost" onClick={() => navigate(`/record/${rec.id}`)}>
               <ExternalLink className="w-4 h-4 mr-1" />Full record
             </Button>
@@ -285,7 +330,7 @@ function CaseDetail({ rec, onChange, reload }: { rec: Rec; onChange: (p: Partial
               {sar ? `SAR draft (${sar.status})` : 'Investigation summary'}
             </div>
             {narrative ? (
-              <div className="prose prose-sm prose-invert max-w-none"><ReactMarkdown>{narrative}</ReactMarkdown></div>
+              <div className="prose prose-sm dark:prose-invert max-w-none"><ReactMarkdown>{narrative}</ReactMarkdown></div>
             ) : (
               <p className="text-sm text-muted-foreground">No narrative yet. The agent trace tab shows the forensic narrative once the trace completes; a SAR draft can be generated from the full record.</p>
             )}

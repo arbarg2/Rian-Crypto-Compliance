@@ -30,10 +30,13 @@ import {
   Zap,
 } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
+import { AgentTraceNode, traceTone } from '@/hooks/useAgentTrace';
 
 interface TransactionGraphProps {
   address: string;
   wallet?: any;
+  /** Hops the autonomous agent screened; matching wallets are marked on the graph */
+  tracedNodes?: AgentTraceNode[];
 }
 
 interface GraphNode {
@@ -69,7 +72,7 @@ interface GraphData {
 }
 
 type Selection =
-  | { kind: 'node'; node: GraphNode }
+  | { kind: 'node'; node: GraphNode; trace?: AgentTraceNode }
   | { kind: 'edge'; edge: GraphEdge; from: GraphNode; to: GraphNode };
 
 // No sample/mock graph data is ever generated. If the chain provider returns
@@ -97,7 +100,12 @@ const copy = (text: string, label = 'Copied') => {
 };
 
 // ---------- Component ----------
-export const TransactionGraph: React.FC<TransactionGraphProps> = ({ address, wallet }) => {
+export const TransactionGraph: React.FC<TransactionGraphProps> = ({ address, wallet, tracedNodes }) => {
+  const traced = useMemo(() => {
+    const m = new Map<string, AgentTraceNode>();
+    (tracedNodes ?? []).forEach((n) => { if (n.depth > 0 && !m.has(n.address.toLowerCase())) m.set(n.address.toLowerCase(), n); });
+    return m;
+  }, [tracedNodes]);
   const [graphData, setGraphData] = useState<GraphData | null>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'empty' | 'unavailable'>('loading');
   const [selection, setSelection] = useState<Selection | null>(null);
@@ -145,7 +153,7 @@ export const TransactionGraph: React.FC<TransactionGraphProps> = ({ address, wal
   }, [graphData]);
 
   const openNode = (node: GraphNode) => {
-    setSelection({ kind: 'node', node });
+    setSelection({ kind: 'node', node, trace: traced.get(node.address.toLowerCase()) });
     setSheetOpen(true);
   };
 
@@ -263,6 +271,9 @@ export const TransactionGraph: React.FC<TransactionGraphProps> = ({ address, wal
                 <div className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full bg-risk-medium shadow-[0_0_8px_hsl(var(--risk-medium))]" />Medium</div>
                 <div className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full bg-risk-high shadow-[0_0_8px_hsl(var(--risk-high))]" />High</div>
                 <div className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full bg-risk-critical shadow-[0_0_8px_hsl(var(--risk-critical))]" />Critical</div>
+                {traced.size > 0 && (
+                  <div className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full border-2 border-dashed border-neon-violet" />Traced by agent</div>
+                )}
                 <span className="ml-auto hidden sm:inline">Tip: click any node or transaction line for details.</span>
               </div>
             </CardHeader>
@@ -367,6 +378,7 @@ export const TransactionGraph: React.FC<TransactionGraphProps> = ({ address, wal
                     const fill = node.type === 'target' ? 'url(#node-target)' : `hsl(var(--risk-${tier}))`;
                     const ringColor = node.type === 'target' ? 'hsl(var(--primary))' : `hsl(var(--risk-${tier}))`;
                     const isSelected = selection?.kind === 'node' && selection.node.id === node.id;
+                    const hop = node.type === 'target' ? undefined : traced.get(node.address.toLowerCase());
 
                     return (
                       <g key={node.id} className="cursor-pointer group" onClick={() => openNode(node)}>
@@ -376,6 +388,17 @@ export const TransactionGraph: React.FC<TransactionGraphProps> = ({ address, wal
                             <animate attributeName="r" values={`${baseSize + 4};${baseSize + 14};${baseSize + 4}`} dur="2.5s" repeatCount="indefinite" />
                             <animate attributeName="opacity" values="0.6;0;0.6" dur="2.5s" repeatCount="indefinite" />
                           </circle>
+                        )}
+                        {/* marked when the agent followed funds to this wallet */}
+                        {hop && (
+                          <>
+                            <circle data-testid="graph-traced-ring" cx={pos.x} cy={pos.y} r={baseSize + 7} fill="none" stroke="hsl(var(--neon-violet))" strokeWidth="2" strokeDasharray="5 4">
+                              <animate attributeName="stroke-dashoffset" from="0" to="-18" dur="1.6s" repeatCount="indefinite" />
+                            </circle>
+                            <text x={pos.x} y={pos.y - baseSize - 12} textAnchor="middle" className="font-mono pointer-events-none" fill="hsl(var(--neon-violet))" style={{ fontSize: '9px', letterSpacing: '0.12em' }}>
+                              HOP {hop.depth}
+                            </text>
+                          </>
                         )}
                         {/* selection ring */}
                         {isSelected && (
@@ -464,7 +487,7 @@ export const TransactionGraph: React.FC<TransactionGraphProps> = ({ address, wal
       <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
         <SheetContent className="w-full sm:max-w-md overflow-y-auto bg-card/95 backdrop-blur-xl border-l border-border/60">
           {selection?.kind === 'node' && (
-            <NodeDetail node={selection.node} />
+            <NodeDetail node={selection.node} trace={selection.trace} />
           )}
           {selection?.kind === 'edge' && (
             <EdgeDetail edge={selection.edge} from={selection.from} to={selection.to} />
@@ -476,7 +499,7 @@ export const TransactionGraph: React.FC<TransactionGraphProps> = ({ address, wal
 };
 
 // ---------- Detail panels ----------
-const NodeDetail: React.FC<{ node: GraphNode }> = ({ node }) => {
+const NodeDetail: React.FC<{ node: GraphNode; trace?: AgentTraceNode }> = ({ node, trace }) => {
   const tier = node.type === 'target' ? 'medium' : riskTierFromLevel(node.riskLevel);
   const rc = riskClasses(tier);
   return (
@@ -509,6 +532,18 @@ const NodeDetail: React.FC<{ node: GraphNode }> = ({ node }) => {
             {riskLabel(tier)}
           </div>
         </DetailRow>
+
+        {trace && (
+          <DetailRow label={`Agent trace · hop ${trace.depth}`}>
+            <div className="rounded-lg border border-neon-violet/40 bg-neon-violet/5 p-3 text-sm space-y-1">
+              <div className={`font-semibold capitalize ${traceTone(trace) ? `text-risk-${traceTone(trace)}` : 'text-muted-foreground'}`}>
+                {trace.status === 'done' ? `${trace.verdict ?? 'unknown'} · ${Math.round(Number(trace.risk_score ?? 0))}/100` : trace.status}
+              </div>
+              {trace.entity_name && <div className="text-foreground">{trace.entity_name}</div>}
+              {trace.classification && <div className="text-muted-foreground">{trace.classification.replace(/_/g, ' ')}</div>}
+            </div>
+          </DetailRow>
+        )}
       </div>
     </>
   );

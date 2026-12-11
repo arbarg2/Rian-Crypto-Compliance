@@ -67,7 +67,7 @@ export function UserDropdown() {
           <Upload className="mr-2 h-4 w-4" />
           <span>Bulk Analysis</span>
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => navigate('/cases')}>
+        <DropdownMenuItem onClick={() => navigate('/compliance?view=cases')}>
           <Settings className="mr-2 h-4 w-4" />
           <span>Case Management</span>
         </DropdownMenuItem>

@@ -101,7 +101,7 @@ const SarDraftPanel: React.FC<SarDraftPanelProps> = ({ address, network, recordI
           </div>
 
           <ScrollArea className="max-h-[520px] rounded-lg border border-border/60 bg-card/40 p-4">
-            <div className="prose prose-sm prose-invert max-w-none">
+            <div className="prose prose-sm dark:prose-invert max-w-none">
               <ReactMarkdown>{result.narrative}</ReactMarkdown>
             </div>
           </ScrollArea>

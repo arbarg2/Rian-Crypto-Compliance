@@ -42,4 +42,6 @@
 - [x] Shared header with section links on every signed-in page, including small screens.
 - [x] Shared backdrop, display headings, card edges, key-panel brackets and table styling across the app.
 - [x] Verify signed-in pages in light and dark at desktop and the 730px view.
-- [ ] Merge Cases into Compliance, link the graph with the agent trace, add a watchlist page (waiting on the owner's pick).
+- [x] Merge Cases into Compliance (one page, old link forwards).
+- [x] Show the agent-traced hops on the transaction flow page.
+- [x] Verify the merged page and the traced hops in the browser.

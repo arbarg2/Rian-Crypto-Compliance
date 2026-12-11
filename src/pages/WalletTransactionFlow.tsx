@@ -8,6 +8,8 @@ import { ArrowLeft, Network } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { supabaseLookupRecords } from '@/services/supabaseLookupRecords';
 import { TransactionGraph } from '@/components/TransactionGraph';
+import { TraceHopGraph } from '@/components/agent/TraceHopGraph';
+import { useAgentTrace } from '@/hooks/useAgentTrace';
 
 const WalletTransactionFlow = () => {
   const { recordId } = useParams();
@@ -48,6 +50,8 @@ const WalletTransactionFlow = () => {
 
     loadWalletData();
   }, [recordId, user, authLoading, navigate]);
+
+  const traceQuery = useAgentTrace(walletData?.wallet_address || walletData?.address);
 
   const handleBack = () => {
     navigate(`/record/${recordId}`);
@@ -92,10 +96,17 @@ const WalletTransactionFlow = () => {
       <PageHeading icon={Network} eyebrow="Forensics" title="Transaction flow analysis" description={<>Record ID: <span className="font-mono">{recordId}</span> · Interactive network visualization</>} />
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 py-8">
+      <div className="max-w-7xl mx-auto px-4 py-8 space-y-6">
         <TransactionGraph 
           address={walletData.wallet_address || walletData.address} 
           wallet={walletData}
+          tracedNodes={traceQuery.data?.nodes}
+        />
+        <TraceHopGraph
+          trace={traceQuery.data?.trace ?? null}
+          nodes={traceQuery.data?.nodes ?? []}
+          loading={traceQuery.isLoading}
+          recordPath={`/record/${recordId}`}
         />
       </div>
     </div>
