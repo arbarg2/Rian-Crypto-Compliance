@@ -44,3 +44,18 @@ export async function fetchRecentPublicChecks() {
     created_at: string;
   }>;
 }
+
+export interface ScreeningListStats {
+  sanctions_count: number;
+  malicious_count: number;
+  last_synced_at: string | null;
+}
+
+/** Size and freshness of the screening lists, for public display. */
+export async function fetchScreeningListStats(): Promise<ScreeningListStats | null> {
+  const { data, error } = await supabase.functions.invoke('reference-lookup', {
+    body: { action: 'list_stats' },
+  });
+  if (error || typeof data?.sanctions_count !== 'number') return null;
+  return data as ScreeningListStats;
+}

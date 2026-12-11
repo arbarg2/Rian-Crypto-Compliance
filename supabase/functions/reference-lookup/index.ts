@@ -76,6 +76,28 @@ serve(async (req) => {
         return json({ checks: data ?? [] });
       }
 
+      case "list_stats": {
+        // Aggregate figures only: how many addresses are screened and when the lists last synced.
+        const [sanctions, malicious, latest] = await Promise.all([
+          admin.from("sanctions_addresses").select("id", { count: "exact", head: true }),
+          admin.from("malicious_addresses").select("id", { count: "exact", head: true }),
+          admin
+            .from("sanctions_addresses")
+            .select("updated_at")
+            .order("updated_at", { ascending: false })
+            .limit(1)
+            .maybeSingle(),
+        ]);
+        if (sanctions.error) throw sanctions.error;
+        if (malicious.error) throw malicious.error;
+        if (latest.error) throw latest.error;
+        return json({
+          sanctions_count: sanctions.count ?? 0,
+          malicious_count: malicious.count ?? 0,
+          last_synced_at: latest.data?.updated_at ?? null,
+        });
+      }
+
       default:
         return json({ error: "Unknown action" }, 400);
     }

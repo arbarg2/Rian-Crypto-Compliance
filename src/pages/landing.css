@@ -59,3 +59,47 @@
     transition: none !important;
   }
 }
+/* Hero scanner, example report and feature grid */
+.landing-scan::before {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  z-index: -1;
+  border-radius: 20px;
+  background: linear-gradient(90deg, hsl(var(--neon-cyan) / 0.22), hsl(var(--neon-violet) / 0.18));
+  filter: blur(22px);
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+.landing-scan:focus-within::before { opacity: 1; }
+.landing-report {
+  box-shadow: var(--landing-rim), 0 0 70px hsl(var(--neon-cyan) / 0.1);
+}
+.landing-gauge {
+  stroke-dashoffset: var(--gauge-to);
+  animation: landing-gauge 1.4s ease-out;
+}
+.landing-flow {
+  stroke-width: 1.5;
+  stroke-dasharray: 4 6;
+  fill: none;
+  animation: landing-dash 1.4s linear infinite;
+}
+.landing-beacon {
+  display: inline-block;
+  box-shadow: 0 0 0 0 currentColor;
+  animation: landing-beacon 2s ease-out infinite;
+}
+.landing-tile {
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+.landing-tile:hover {
+  border-color: hsl(var(--accent) / 0.4);
+  transform: translateY(-2px);
+}
+@keyframes landing-gauge { from { stroke-dashoffset: 157; } }
+@keyframes landing-dash { to { stroke-dashoffset: -20; } }
+@keyframes landing-beacon {
+  0% { box-shadow: 0 0 0 0 hsl(var(--accent) / 0.5); }
+  100% { box-shadow: 0 0 0 8px hsl(var(--accent) / 0); }
+}
